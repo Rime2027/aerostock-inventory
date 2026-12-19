@@ -1,0 +1,27 @@
+# Local runtime, package caches and generated artifacts
+/.pnpm-store/
+/_tools/
+node_modules/
+dist/
+*.log
+
+# Local environment / secrets
+.env
+buildadmin/.env
+buildadmin/runtime/
+buildadmin/vendor/
+buildadmin/public/assets/
+buildadmin/public/index.html
+buildadmin/public/*.lock
+buildadmin/public/storage/*
+
+# OS and editor files
+.DS_Store
+Desktop.ini
+Thumbs.db
+.idea/
+.vscode/
+~$*
+
+# Original Office template kept locally (an archive copy is in docs/references)
+/课程设计文档/数据库课程设计大模板.docx

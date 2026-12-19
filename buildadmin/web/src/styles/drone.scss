@@ -1,0 +1,733 @@
+/* ============================================================
+   AeroStock 翼仓 · 无人机工厂库存管理系统
+   UI v2：齐平侧栏、平面顶部导航、克制圆角（卡片10px / 控件6px）
+   优先保证信息密度、对齐、层级与操作反馈；装饰退居其次。
+   ============================================================ */
+
+:root {
+    --el-color-primary: #2563eb;
+    --el-color-primary-light-3: #60a5fa;
+    --el-color-primary-light-5: #93c5fd;
+    --el-color-primary-light-7: #bfdbfe;
+    --el-color-primary-light-8: #dbeafe;
+    --el-color-primary-light-9: #eff6ff;
+    --el-color-primary-dark-2: #1d4ed8;
+    --el-border-radius-base: 6px;
+    --el-border-radius-small: 4px;
+    --ba-bg-color: #f3f5f8;
+    --ba-border-color: #e5eaf1;
+    --aero-radius-card: 10px;
+    --aero-radius-control: 6px;
+    --aero-border: #e3e9f1;
+    --aero-font-sans: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --aero-font-numeric: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+    --el-font-family: var(--aero-font-sans);
+}
+
+body,
+#app {
+    font-family: var(--aero-font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.drone-page,
+.drone-page button,
+.drone-page input,
+.worker-edit-dialog,
+.el-select-dropdown {
+    font-family: var(--aero-font-sans);
+}
+
+/* ---------- BuildAdmin 原生布局：齐平、连续的深色导航 ---------- */
+.layout-aside-Default:not(.shrink),
+.layout-aside-Classic,
+.layout-aside-Double {
+    margin: 0 !important;
+    height: 100% !important;
+    background: #101d30 !important;
+    border: 0 !important;
+    border-right: 1px solid #1c2a3d !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.layout-aside-Default .layout-title-bar,
+.layout-aside-Classic .layout-title-bar,
+.layout-aside-Double .layout-title-bar {
+    background: transparent !important;
+}
+
+.layout-aside-Default .vertical-menus-scrollbar,
+.layout-aside-Classic .vertical-menus-scrollbar,
+.layout-aside-Double .vertical-menus-scrollbar {
+    background: transparent !important;
+}
+
+.layout-aside-Default .layouts-menu-vertical,
+.layout-aside-Classic .layouts-menu-vertical,
+.layout-aside-Double .layouts-menu-vertical {
+    background: transparent !important;
+    border-right: 0 !important;
+    padding: 7px 9px 0;
+
+    .el-menu-item,
+    .el-sub-menu__title {
+        height: 39px;
+        line-height: 39px;
+        margin: 2px 0;
+        border-radius: 6px;
+        font-size: 13.5px;
+        letter-spacing: 0.1px;
+        transition: background-color 0.18s ease, color 0.18s ease;
+
+        .icon {
+            font-size: 14px;
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+            color: #8fa9c7 !important;
+            transition: color 0.18s ease;
+        }
+    }
+
+    .el-menu-item:hover,
+    .el-sub-menu__title:hover {
+        color: #e7f3ff !important;
+
+        .icon {
+            color: #a5d8ff !important;
+        }
+    }
+
+    .el-menu-item.is-active {
+        color: #ffffff !important;
+        font-weight: 600;
+        background: #2563eb !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+
+        .icon {
+            color: #ffffff !important;
+        }
+    }
+
+    .el-sub-menu.is-active > .el-sub-menu__title {
+        color: #e8f2ff !important;
+        background: transparent !important;
+        font-weight: 500;
+
+        .icon {
+            color: #8fcfff !important;
+        }
+    }
+
+    .el-sub-menu .el-menu {
+        background: transparent !important;
+    }
+
+    .el-sub-menu .el-menu-item {
+        min-width: auto;
+        padding-left: 40px !important;
+        height: 36px;
+        line-height: 36px;
+        font-size: 12px;
+    }
+
+    .el-sub-menu__icon-arrow {
+        color: #6883a4;
+    }
+}
+
+.layout-aside-Default .aside-footer-toolbar,
+.el-backtop {
+    --el-button-bg-color: transparent;
+}
+
+/* 顶部栏贴齐内容区，像常规企业后台的页面标签栏，而非悬浮卡片。 */
+.content-wrapper > .layout-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--aero-border);
+}
+
+.content-wrapper .nav-bar {
+    width: 100% !important;
+    height: 52px !important;
+    margin: 0 !important;
+    padding: 0 16px 0 20px;
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--aero-border);
+}
+
+.content-wrapper .nav-bar .nav-tabs {
+    height: 52px !important;
+    margin-right: 10px !important;
+}
+
+.content-wrapper .nav-bar .nav-tabs .ba-nav-tab {
+    height: 52px !important;
+    padding: 0 16px !important;
+    font-size: 12px;
+    opacity: 1 !important;
+    color: #7b8798 !important;
+    border-bottom: 2px solid transparent;
+    margin-right: 2px;
+}
+
+.content-wrapper .nav-bar .nav-tabs .ba-nav-tab.active {
+    color: #1e2b3d !important;
+    font-weight: 600;
+    border-bottom-color: #2563eb;
+}
+
+.content-wrapper .nav-bar .nav-tabs .nav-tabs-active-box {
+    display: none !important;
+}
+
+.content-wrapper .nav-bar .nav-tabs .ba-nav-tab .close-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    opacity: .58;
+}
+
+.content-wrapper .nav-bar .nav-tabs .ba-nav-tab:hover {
+    background: #f6f8fb;
+    color: #27364a !important;
+}
+
+.layout-main {
+    background: var(--ba-bg-color);
+}
+
+/* 页面统一安全边距：与顶栏左线、间距节奏一致 */
+.drone-page {
+    padding: 16px 20px 22px !important;
+}
+
+.el-button {
+    border-radius: var(--aero-radius-control);
+}
+
+.el-dialog {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.el-dialog__header {
+    padding: 20px 22px 12px;
+    margin-right: 0;
+}
+
+.el-dialog__title {
+    font-weight: 650;
+    font-size: 17px;
+    color: #172033;
+}
+
+.el-dialog__body {
+    padding: 12px 22px 20px;
+}
+
+.el-dialog__footer {
+    padding: 6px 22px 20px;
+}
+
+.worker-edit-dialog .el-dialog__header {
+    padding: 20px 24px 15px;
+    margin: 0;
+    border-bottom: 1px solid #edf1f5;
+}
+.worker-edit-dialog .el-dialog__headerbtn {
+    top: 15px;
+    right: 15px;
+}
+.worker-edit-dialog .el-dialog__body {
+    padding: 18px 24px 2px;
+}
+.worker-edit-dialog .el-dialog__footer {
+    padding: 13px 24px 17px;
+    border-top: 1px solid #edf1f5;
+}
+
+.el-drawer__header {
+    margin-bottom: 0;
+    padding: 22px 24px 14px;
+    color: #172033;
+    font-weight: 650;
+}
+
+/* 业务页面中 Element Plus 表格统一视觉 */
+.drone-page {
+    .el-table {
+        --el-table-header-bg-color: #f8fafc;
+        --el-table-row-hover-bg-color: #f4f9ff;
+        --el-table-border-color: #edf2f7;
+        --el-table-header-text-color: #64748b;
+        --el-table-text-color: #334155;
+        font-size: 13.5px;
+        border-radius: 8px;
+    }
+    .el-table th.el-table__cell {
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        padding: 11px 0;
+    }
+    .el-table td.el-table__cell {
+        padding: 11px 0;
+    }
+    .el-table .cell {
+        line-height: 1.5;
+    }
+    .el-input__wrapper,
+    .el-select__wrapper {
+        border-radius: var(--aero-radius-control);
+        box-shadow: 0 0 0 1px #dbe3ed inset;
+    }
+    .el-button {
+        font-weight: 500;
+    }
+    .el-button--primary {
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+    }
+    .el-tag {
+        border-radius: 4px;
+    }
+    .el-pagination {
+        --el-pagination-button-bg-color: #f8fafc;
+        --el-pagination-hover-color: #2563eb;
+        font-weight: 500;
+    }
+    .el-pagination.is-background .el-pager li {
+        border-radius: 5px;
+    }
+}
+
+/* 通用业务页头 */
+/* 页面标题：轻量、扁平、靠左，不再用大块深色横幅抢占注意力 */
+.drone-hero-strip {
+    position: relative;
+    min-height: 0;
+    padding: 2px 1px 15px;
+    border-radius: 0;
+    background: transparent;
+    color: #172033;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: none;
+}
+
+.drone-hero-strip .hero-main {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.drone-hero-strip .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--aero-font-numeric);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.25px;
+    color: #3b76c9;
+    text-transform: uppercase;
+}
+
+.drone-hero-strip .hero-kicker::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    background: #3b82f6;
+}
+
+.drone-hero-strip h1 {
+    margin: 5px 0 3px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    line-height: 1.3;
+}
+
+.drone-hero-strip p {
+    margin: 0;
+    color: #7b8798;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.drone-hero-strip .hero-side {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.drone-hero-strip .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    color: #526174;
+    background: #fff;
+    border: 1px solid var(--aero-border);
+    box-shadow: 0 1px 2px rgba(16, 29, 51, .025);
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
+.drone-hero-strip .hero-chip i {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: #22a878;
+}
+
+/* 业务页面通用的白色内容卡 */
+.drone-surface {
+    background: #fff;
+    border: 1px solid var(--aero-border);
+    border-radius: var(--aero-radius-card);
+    box-shadow: 0 1px 2px rgba(16, 29, 51, .025);
+}
+
+/* 业务页面统一收敛圆角与阴影：卡片10px，内部小组件不超过6—8px。 */
+.drone-page .kpi-card,
+.drone-page .surface,
+.drone-page .product-card,
+.drone-page .overview-total,
+.drone-page .overview-warehouse,
+.drone-page .worker-stat,
+.drone-page .part-metric,
+.drone-page .factory-tile,
+.drone-page .log-stat {
+    border-radius: var(--aero-radius-card) !important;
+    box-shadow: 0 1px 2px rgba(16, 29, 51, .025) !important;
+}
+
+.drone-page .kpi-card:hover,
+.drone-page .product-card:hover {
+    box-shadow: 0 6px 16px rgba(16, 29, 51, .07) !important;
+}
+
+.drone-page .hero-card {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.drone-page .el-button {
+    border-radius: var(--aero-radius-control);
+}
+
+.drone-page .hero-role,
+.drone-page .live-pill,
+.drone-page .tiny-chip,
+.drone-page .hero-chip {
+    border-radius: 5px !important;
+}
+
+.drone-page .hero-btn {
+    border-radius: var(--aero-radius-control);
+}
+
+.drone-page .stock-table-card,
+.drone-page .logs-card,
+.drone-page .parts-table-card,
+.drone-page .workers-table-card,
+.drone-page .matrix-card,
+.drone-page .ranking-card,
+.drone-page .distribution-card,
+.drone-page .factory-card,
+.drone-page .alert-card,
+.drone-page .activity-card {
+    overflow: hidden;
+}
+
+.drone-page .mono-number {
+    font-family: var(--aero-font-numeric) !important;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+    letter-spacing: 0;
+}
+
+.drone-page .muted {
+    color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+    .drone-hero-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .drone-hero-strip .hero-side {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drone-page *,
+    .drone-page *::before,
+    .drone-page *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- 工作台标题区：由展示型横幅收敛为简洁的页头 + 操作 ---------- */
+.drone-dashboard .hero-card {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    padding: 4px 1px 15px !important;
+    color: #172033 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible;
+}
+
+.drone-dashboard .hero-grid,
+.drone-dashboard .hero-orb,
+.drone-dashboard .hero-visual,
+.drone-dashboard .hero-role,
+.drone-dashboard .hero-copy .eyebrow,
+.drone-dashboard .hero-copy p {
+    display: none !important;
+}
+
+.drone-dashboard .hero-copy {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.drone-dashboard .hero-copy h1 {
+    margin: 0 !important;
+    color: #172033 !important;
+    font-size: 24px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    letter-spacing: .2px !important;
+}
+
+.drone-dashboard .hero-actions {
+    margin-top: 0 !important;
+    gap: 8px !important;
+}
+
+.drone-dashboard .hero-btn {
+    height: 34px !important;
+    padding: 0 14px !important;
+    gap: 8px !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+}
+
+.drone-dashboard .hero-btn.primary {
+    color: #fff !important;
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+}
+
+.drone-dashboard .hero-btn.primary:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    transform: none !important;
+}
+
+.drone-dashboard .hero-btn.ghost {
+    color: #475569 !important;
+    background: #fff !important;
+    border-color: #d8e1ec !important;
+}
+
+.drone-dashboard .hero-btn.ghost:hover {
+    color: #1d4ed8 !important;
+    background: #f7faff !important;
+    border-color: #a9c8f2 !important;
+}
+
+.drone-dashboard .kpi-card {
+    min-height: 124px;
+    padding: 16px 18px 14px;
+}
+
+.drone-dashboard .kpi-wave,
+.drone-dashboard .kpi-bubbles {
+    display: none !important;
+}
+
+.drone-dashboard .kpi-icon {
+    border-radius: 8px;
+}
+
+.drone-dashboard .surface-head {
+    padding: 17px 20px 0;
+}
+
+.drone-dashboard .donut-pair {
+    padding: 16px 20px 18px;
+}
+
+.drone-dashboard .donut-legend {
+    gap: 13px;
+}
+
+.drone-dashboard .factory-list {
+    padding: 8px 12px 10px;
+}
+
+.drone-dashboard .factory-item {
+    border-radius: 6px;
+    padding: 11px 8px;
+}
+
+.drone-dashboard .factory-badge {
+    border-radius: 8px;
+}
+
+.drone-dashboard .ranking-list {
+    padding: 10px 20px 18px;
+}
+
+.drone-dashboard .alert-list,
+.drone-dashboard .activity-list {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.drone-dashboard .card-bottom-link {
+    width: calc(100% - 40px);
+    margin: 3px 20px 13px;
+}
+
+/* 其他业务页的小部件跟随统一圆角规范 */
+.drone-page .factory-item,
+.drone-page .step-btn,
+.drone-page .icon-button,
+.drone-page .adjust-link,
+.drone-page .detail-btn {
+    border-radius: var(--aero-radius-control);
+}
+
+.drone-page button:focus-visible,
+.drone-page a:focus-visible,
+.drone-page [role='button']:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.drone-page .category-tabs,
+.drone-page .parts-tabs,
+.drone-page .op-tabs {
+    border-radius: 6px !important;
+}
+
+.drone-page .category-tabs button,
+.drone-page .parts-tabs button,
+.drone-page .op-tabs button {
+    border-radius: 4px !important;
+}
+
+/* ---------- 统一的筛选栏与清除筛选按钮 ---------- */
+.filter-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 11px;
+    border: 1px solid #d8e1ec;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #475569;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+}
+.filter-reset-btn svg {
+    width: 14px;
+    height: 14px;
+}
+.filter-reset-btn:hover:not(:disabled) {
+    color: #2563eb;
+    border-color: #9dc1f1;
+    background: #f7faff;
+}
+.filter-reset-btn:disabled {
+    color: #a3afbf;
+    border-color: #e4eaf1;
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+.filter-reset-btn em {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+    font: 600 9px/1 Bahnschrift, 'Segoe UI', sans-serif;
+    font-style: normal;
+}
+.filter-reset-btn:disabled em {
+    background: #cbd5e1;
+}
+.drone-page .filter-toolbar-surface {
+    padding: 10px 12px;
+    border: 1px solid #e7edf4;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+.drone-page .filter-reset-btn:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+.filter-empty {
+    padding: 28px 0 22px;
+    color: #7b8798;
+    font-size: 12px;
+    line-height: 1.65;
+}
+.filter-empty strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+.filter-empty button {
+    margin-top: 9px;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid #bcd2ef;
+    border-radius: 5px;
+    background: #fff;
+    color: #2563eb;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+}
