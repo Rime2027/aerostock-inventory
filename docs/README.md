@@ -1,4 +1,4 @@
-# AeroStock Inventory — 技术与数据总览（v1.0）
+# AeroStock Inventory — 技术与数据总览（v1.13）
 
 ## 当前状态
 
