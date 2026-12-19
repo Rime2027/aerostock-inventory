@@ -203,6 +203,7 @@ CREATE TABLE `audit_log` (
   `operation_type` VARCHAR(10) NOT NULL COMMENT '操作类型：INSERT/UPDATE/DELETE',
   `record_key` VARCHAR(100) NOT NULL COMMENT '被修改记录的业务主码（组合主码用|连接）',
   `operator_name` VARCHAR(100) NOT NULL COMMENT 'MySQL登录用户名（触发器取当前会话USER()）',
+  `operator_account` VARCHAR(100) NULL COMMENT '实际后台登录账号（应用会话变量@audit_account）；数据库直连/种子为NULL',
   `operation_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
   `audit_source` VARCHAR(20) NOT NULL DEFAULT 'app' COMMENT '日志来源：app业务操作/sample演示样例/seed初始化数据',
   `changed_fields` VARCHAR(500) NULL COMMENT 'UPDATE实际发生变化的列名（逗号分隔）；INSERT/DELETE为NULL',
@@ -211,6 +212,7 @@ CREATE TABLE `audit_log` (
   PRIMARY KEY (`log_id`),
   KEY `idx_audit_table_time` (`table_name`, `operation_time`),
   KEY `idx_audit_operator` (`operator_name`),
+  KEY `idx_audit_account_time` (`operator_account`, `operation_time`),
   KEY `idx_audit_source_time` (`audit_source`, `operation_time`),
   CONSTRAINT `chk_audit_operation` CHECK (`operation_type` IN ('INSERT', 'UPDATE', 'DELETE')),
   CONSTRAINT `chk_audit_source` CHECK (`audit_source` IN ('app', 'sample', 'seed'))

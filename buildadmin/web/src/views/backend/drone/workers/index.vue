@@ -57,8 +57,8 @@
                 <el-table-column label="性别" width="64" align="center"><template #default="{ row }"><span class="gender-pill" :class="row.gender === '女' ? 'female' : 'male'">{{ row.gender }}</span></template></el-table-column>
                 <el-table-column label="年龄" width="67" align="center"><template #default="{ row }"><span class="age-text mono-number">{{ row.age }}<small>岁</small></span></template></el-table-column>
                 <el-table-column label="工种" min-width="116"><template #default="{ row }"><span class="job-tag" :class="jobClass(row.job_type)">{{ row.job_type }}</span></template></el-table-column>
-                <el-table-column label="所属车间" min-width="180">
-                    <template #default="{ row }"><div class="workshop-cell"><span><b class="mono-number">{{ row.workshop_id }}</b> · {{ workshopType(row.workshop_id) }}</span><small>{{ row.factory_name }} · 主任 {{ row.director_name }}</small></div></template>
+                <el-table-column label="所属车间" min-width="152">
+                    <template #default="{ row }"><div class="workshop-cell"><span><b class="mono-number">{{ row.workshop_id }}</b> · {{ workshopType(row.workshop_id) }}</span></div></template>
                 </el-table-column>
                 <el-table-column label="在职状态" width="86"><template #default="{ row }"><span class="status-tag" :class="row.employment_status === '在职' ? 'active' : 'resigned'"><i></i>{{ row.employment_status }}</span></template></el-table-column>
                 <el-table-column label="入职日期" width="106"><template #default="{ row }"><span class="date-text mono-number">{{ row.hire_date }}</span></template></el-table-column>
@@ -422,7 +422,7 @@ onActivated(() => { if (state.list.length) load() })
 .gender-pill { display:inline-block; min-width:28px; padding:2px 0; border-radius:4px; font-size:11.5px; line-height:1.5; } .gender-pill.male { color:#2563eb; background:#eff6ff; } .gender-pill.female { color:#db2777; background:#fdf2f8; }
 .age-text { color:#475569; font-size:13.5px; } .age-text small { margin-left:1px; font-family:var(--aero-font-sans); font-size:11px; color:#7b8798; }
 .job-tag { display:inline-block; padding:3px 6px; border-radius:4px; font-size:12px; white-space:nowrap; } .job-tag.qa { color:#0f766e; background:#ecfdf5; } .job-tag.test { color:#6d28d9; background:#f5f3ff; } .job-tag.assemble { color:#1d4ed8; background:#eff6ff; } .job-tag.other { color:#475569; background:#f1f5f9; }
-.workshop-cell { display:flex; flex-direction:column; gap:2px; } .workshop-cell > span { color:#475569; font-size:12px; } .workshop-cell b { color:#334155; font-weight:600; } .workshop-cell small { color:#7b8798; font-size:11px; }
+.workshop-cell { display:flex; align-items:center; } .workshop-cell > span { color:#475569; font-size:12.5px; white-space:nowrap; } .workshop-cell b { color:#334155; font-weight:600; }
 .status-tag { display:inline-flex; align-items:center; gap:4px; padding:3px 6px; border-radius:4px; font-size:11.5px; white-space:nowrap; } .status-tag i { display:inline-block; width:5px; height:5px; border-radius:50%; } .status-tag.active { color:#0f766e; background:#ecfdf5; } .status-tag.active i { background:#10b981; } .status-tag.resigned { color:#64748b; background:#f1f5f9; } .status-tag.resigned i { background:#94a3b8; }
 .date-text { color:#475569; font-size:12.5px; } .date-text.empty { color:#a7b4c3; } .leave-date.is-left { color:#dc2626; font-weight:600; }
 .row-link { border:0; background:none; padding:0; color:#2563eb; cursor:pointer; font-family:inherit; font-size:12.5px; } .row-link:hover { text-decoration:underline; } .row-link.resign-link { color:#c27412; } .row-link.locked { color:#a3afbf; font-size:11.5px; cursor:default; } .row-link.locked:hover { text-decoration:none; } .row-sep { color:#e2e8f0; margin:0 5px; font-size:10px; }

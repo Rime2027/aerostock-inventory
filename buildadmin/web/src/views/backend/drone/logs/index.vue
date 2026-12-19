@@ -38,8 +38,8 @@
                 <el-table-column label="时间" width="139">
                     <template #default="{ row }"><div class="time-cell"><strong class="mono-number">{{ row.operation_time.slice(11, 19) }}</strong><small>{{ row.operation_time.slice(0, 10) }}</small></div></template>
                 </el-table-column>
-                <el-table-column label="操作人" width="180">
-                    <template #default="{ row }"><div class="operator-cell"><span class="operator-avatar" :class="operatorClass(row.operator_name)">{{ row.operator_name === 'root' ? 'R' : row.operator_name.slice(0, 1) }}</span><div><strong>{{ row.operator_name }}</strong><small>{{ operatorRole(row.operator_name) }} · {{ sourceLabel(row.audit_source) }}</small></div></div></template>
+                <el-table-column label="操作账号" width="180">
+                    <template #default="{ row }"><div class="operator-cell"><span class="operator-avatar" :class="operatorClass(row.operator_name)">{{ actorInitial(row) }}</span><div><strong>{{ actorLabel(row) }}</strong><small>{{ operatorRole(row.operator_name) }} · {{ sourceLabel(row.audit_source) }}</small></div></div></template>
                 </el-table-column>
                 <el-table-column label="业务表" width="137"><template #default="{ row }"><span class="table-tag">{{ tableLabel(row.table_name) }}</span><small class="table-raw">{{ row.table_name }}</small></template></el-table-column>
                 <el-table-column label="操作" width="110"><template #default="{ row }"><span class="op-badge" :class="'op-' + row.operation_type.toLowerCase()"><i></i>{{ opShort(row.operation_type) }}</span></template></el-table-column>
@@ -50,13 +50,13 @@
             <footer class="log-footer"><span>显示第 {{ (state.page - 1) * state.limit + 1 }}–{{ Math.min(state.page * state.limit, state.total) }} 条，共 {{ state.total }} 条</span><el-pagination v-model:current-page="state.page" v-model:page-size="state.limit" background layout="sizes, prev, pager, next" :page-sizes="[10, 20, 50, 100]" :total="state.total" @current-change="load" @size-change="onLimitChange" /></footer>
         </section>
 
-        <div class="audit-note"><span>盾</span><p><strong>日志由数据库触发器自动产生</strong>，与业务DML在同一事务中，回滚时日志一起回滚。UPDATE仅在字段值实际变化时记录；默认展示业务操作，可切换初始化数据或全部记录。日志只读，不提供修改、删除入口。</p></div>
+        <div class="audit-note"><span>盾</span><p><strong>日志由数据库触发器自动产生</strong>，与业务DML在同一事务中，回滚时日志一起回滚。新业务日志记录实际后台登录账号及数据库角色；早期日志或数据库直连操作无法追溯个人，回退显示角色账号。UPDATE仅在字段值实际变化时记录；默认展示业务操作，可切换初始化数据或全部记录。日志只读。</p></div>
 
         <el-drawer v-model="snapshot.visible" size="620px" :with-header="false">
             <div v-if="snapshot.log" class="snapshot-drawer">
                 <header class="snap-head" :class="'snap-' + snapshot.log.operation_type.toLowerCase()">
                     <div class="snap-top"><span class="snap-kicker">AUDIT SNAPSHOT · LOG #{{ snapshot.log.log_id }}</span><button type="button" class="drawer-close" aria-label="关闭日志快照" @click="snapshot.visible = false">×</button></div>
-                    <div class="snap-title"><span class="snap-op-badge">{{ opShort(snapshot.log.operation_type) }}</span><div><h2>{{ tableLabel(snapshot.log.table_name) }} · {{ snapshot.log.record_key }}</h2><p>{{ snapshot.log.operation_time }} · {{ snapshot.log.operator_name }}（{{ operatorRole(snapshot.log.operator_name) }}） · {{ sourceLabel(snapshot.log.audit_source) }}</p></div></div>
+                    <div class="snap-title"><span class="snap-op-badge">{{ opShort(snapshot.log.operation_type) }}</span><div><h2>{{ tableLabel(snapshot.log.table_name) }} · {{ snapshot.log.record_key }}</h2><p>{{ snapshot.log.operation_time }} · {{ actorLabel(snapshot.log) }}（{{ operatorRole(snapshot.log.operator_name) }}） · {{ sourceLabel(snapshot.log.audit_source) }}</p></div></div>
                 </header>
                 <div class="snap-meta">
                     <div><small>业务表</small><strong>{{ snapshot.log.table_name }}</strong></div><div><small>操作类型</small><strong>{{ snapshot.log.operation_type }}</strong></div><div><small>记录主键</small><strong class="mono-number">{{ snapshot.log.record_key }}</strong></div><div><small>日志来源</small><strong>{{ sourceLabel(snapshot.log.audit_source) }}</strong></div>
@@ -112,6 +112,8 @@ function sourceLabel(source: string) { return ({ app: '业务操作', sample: '�
 function operatorRole(name: string) {
     return ({ superadmin: '超级管理员', '超级管理员': '超级管理员', admin: '业务管理员', manager: '业务管理员', '管理员': '业务管理员', viewer: '普通用户', liuyaowei: '普通用户', '只读用户': '普通用户', root: '数据库管理员' } as Record<string, string>)[name] || '业务账号'
 }
+function actorLabel(log: any) { return String(log?.operator_account || '').trim() || String(log?.operator_name || '未知操作人') }
+function actorInitial(log: any) { const name = actorLabel(log); return name === 'root' ? 'R' : name.slice(0, 1).toUpperCase() }
 function operatorClass(name: string) {
     if (name === '超级管理员' || name === 'superadmin') return 'op-super'
     if (name === '管理员' || name === 'manager') return 'op-manager'

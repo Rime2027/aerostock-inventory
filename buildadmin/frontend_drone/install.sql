@@ -23,18 +23,25 @@ INSERT INTO `ba_admin_rule`
 (200, 0, 'menu_dir', '库存中心', 'droneStock', 'droneStock', 'fa fa-cubes', NULL, '', '', 0, 'none', '成品库存与零件库存', 900, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (201, 200, 'menu', '成品库存', 'drone/stockProduct', 'drone/stockProduct', 'fa fa-cube', 'tab', '', '/src/views/backend/drone/stockProduct/index.vue', 1, 'none', '产品库存余额，可手工/批量调整', 899, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (202, 200, 'menu', '零件库存', 'drone/stockPart', 'drone/stockPart', 'fa fa-cogs', 'tab', '', '/src/views/backend/drone/stockPart/index.vue', 1, 'none', '零件库存余额，可手工/批量调整', 898, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
-(210, 0, 'menu_dir', '产品中心', 'productCenter', 'productCenter', 'fa fa-cube', NULL, '', '', 0, 'none', '整机、零件与生产布局', 890, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
+(210, 0, 'menu_dir', '产品中心', 'productCenter', 'productCenter', 'fa fa-cube', NULL, '', '', 0, 'none', '整机、零件、生产布局与工厂车间', 880, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (211, 210, 'menu', '整机档案', 'drone/products', 'drone/products', 'fa fa-paper-plane', 'tab', '', '/src/views/backend/drone/products/index.vue', 1, 'none', '12款整机及BOM', 889, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (212, 210, 'menu', '零件档案', 'drone/parts', 'drone/parts', 'fa fa-cubes', 'tab', '', '/src/views/backend/drone/parts/index.vue', 1, 'none', '12种零件及使用范围', 888, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (221, 210, 'menu', '生产布局', 'drone/production', 'drone/production', 'fa fa-sitemap', 'tab', '', '/src/views/backend/drone/production/index.vue', 1, 'none', '三地整机定点与零件制造配套', 887, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
-(240, 0, 'menu_dir', '员工管理', 'employeeManagement', 'employeeManagement', 'fa fa-users', NULL, '', '', 0, 'none', '员工档案与离职管理', 880, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
+(242, 210, 'menu', '工厂车间', 'drone/organization', 'drone/organization', 'fa fa-building-o', 'tab', '', '/src/views/backend/drone/organization/index.vue', 1, 'none', '三地工厂与所属车间信息；所有角色可读，仅超级管理员可修改', 886, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
+(240, 0, 'menu_dir', '员工管理', 'employeeManagement', 'employeeManagement', 'fa fa-users', NULL, '', '', 0, 'none', '员工档案与离职管理', 890, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (222, 240, 'menu', '工人信息', 'drone/workers', 'drone/workers', 'fa fa-id-card-o', 'tab', '', '/src/views/backend/drone/workers/index.vue', 1, 'none', '员工档案，含在职状态、入职和离职日期', 879, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (241, 240, 'menu', '离职员工', 'drone/resignedWorkers', 'drone/resignedWorkers', 'fa fa-user-times', 'tab', '', '/src/views/backend/drone/workers/index.vue', 1, 'none', '离职员工视图，默认筛选在职状态=离职', 878, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (230, 0, 'menu', '审计日志', 'drone/logs', 'drone/logs', 'fa fa-history', 'tab', '', '/src/views/backend/drone/logs/index.vue', 1, 'none', '所有业务表的增删改留痕', 860, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
 
--- 三个演示管理员；BuildAdmin用户名必须为字母开头（登录表单校验），
+-- 初始三个演示管理员；BuildAdmin用户名必须为字母开头（登录表单校验），
 -- v1.0账号：superadmin / admin / liuyaowei；liuyaowei 页面显示名称为“普通用户”。
--- 密码为本地演示口令，与三个真实MySQL业务账号对应；账号密码统一见 docs/账号密码.md。
+-- 密码为本地演示口令；账号密码统一见 docs/账号密码.md。
+-- 业务权限按“有效分组”解析（Base.php），不按用户名硬编码：
+--   规则含 * 的超级管理员组(id=1) → super → inventory_super → MySQL 超级管理员
+--   业务管理员组(id=5)          → manager → inventory_manager → MySQL 管理员
+--   未分组、普通用户组(6)或其他组 → viewer → inventory_viewer → MySQL 只读用户
+-- 因此管理员管理页新建的账号只要加入业务管理员组，就与 admin 拥有相同业务权限；
+-- 加入超级管理员组则拥有全部业务权限。多分组取最高角色，权限缓存仅在当前请求内有效。
 UPDATE `ba_admin_group` SET `name` = '超级管理员组' WHERE `id` = 1;
 DELETE FROM `ba_admin_group` WHERE `id` IN (5, 6);
 -- 业务管理员组、普通用户组均开放系统设置→个人资料（44/52），并授予该页面自带的按钮规则：
@@ -42,8 +49,8 @@ DELETE FROM `ba_admin_group` WHERE `id` IN (5, 6);
 -- 管理员(组5)额外拥有自定义审计日志(230)的查看权限；普通用户(组6)不授予。
 -- 均不授予附件管理(48)、系统配置(45)、管理员日志菜单(19)、角色/管理员/菜单管理。
 INSERT INTO `ba_admin_group` (`id`,`pid`,`name`,`rules`,`status`,`update_time`,`create_time`) VALUES
-(5, 0, '业务管理员组', '1,200,201,202,210,211,212,221,240,222,241,230,44,52,20,53,54', 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
-(6, 0, '普通用户组', '1,200,201,202,210,211,212,221,240,222,241,44,52,20,53,54', 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
+(5, 0, '业务管理员组', '1,200,201,202,210,211,212,221,242,240,222,241,230,44,52,20,53,54', 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
+(6, 0, '普通用户组', '1,200,201,202,210,211,212,221,242,240,222,241,44,52,20,53,54', 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
 
 DELETE FROM `ba_admin_group_access` WHERE `uid` IN (1, 2, 3);
 INSERT INTO `ba_admin_group_access` (`uid`,`group_id`) VALUES (1,1),(2,5),(3,6);

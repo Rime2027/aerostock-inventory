@@ -22,8 +22,7 @@ class Workers extends Base
              FROM worker k
              JOIN workshop w ON w.workshop_id=k.workshop_id
              JOIN factory f ON f.factory_id=w.factory_id
-             ORDER BY FIELD(k.employment_status,'在职','离职'),
-                      FIELD(f.factory_id,'SZ-F01','EZ-F01','XA-F01'),k.worker_id"
+             ORDER BY k.worker_id ASC"
         );
         $workshops = $db->query(
             "SELECT w.workshop_id, w.factory_id, f.factory_name
@@ -51,7 +50,7 @@ class Workers extends Base
             'list' => $list,
             'workshops' => $workshops,
             'factorySummary' => $summary,
-            'jobTypes' => ['装配工', '质检员', '电机装配工', '电子装配工', '测试员', '设备调试员', '焊工'],
+            'jobTypes' => ['厂长', '车间主任', '装配工', '质检员', '电机装配工', '电子装配工', '测试员', '设备调试员', '焊工'],
         ]);
     }
 

@@ -44,10 +44,13 @@ class Logs extends Base
             $where['operation_type'] = $operation;
         }
         if ($operator !== '') {
-            $where['operator_name'] = $operator;
+            // 新日志按实际上后台账号匹配，历史日志没有 operator_account 时回退到原角色账号。
+            $where[] = static function ($query) use ($operator): void {
+                $query->whereRaw("COALESCE(NULLIF(operator_account, ''), operator_name) = ?", [$operator]);
+            };
         }
         if ($keyword !== '') {
-            $where[] = ['record_key|table_name|operator_name', 'LIKE', '%' . $keyword . '%'];
+            $where[] = ['record_key|table_name|operator_name|operator_account', 'LIKE', '%' . $keyword . '%'];
         }
 
         $total = $db->name('audit_log')->where($where)->count();
@@ -67,7 +70,14 @@ class Logs extends Base
 
         $tables = $db->name('audit_log')->where($scopeWhere)->distinct(true)->column('table_name');
         sort($tables);
-        $operators = $db->name('audit_log')->where($scopeWhere)->distinct(true)->column('operator_name');
+        $operatorRows = $db->name('audit_log')->where($scopeWhere)->field('operator_name,operator_account')->select()->toArray();
+        $operatorSet = [];
+        foreach ($operatorRows as $operatorRow) {
+            $actor = trim((string)($operatorRow['operator_account'] ?? ''));
+            $actor = $actor !== '' ? $actor : (string)$operatorRow['operator_name'];
+            $operatorSet[$actor] = true;
+        }
+        $operators = array_keys($operatorSet);
         sort($operators);
         $operationStats = $db->name('audit_log')->where($scopeWhere)->field('operation_type,COUNT(*) AS count')->group('operation_type')->select()->toArray();
         $sourceRows = $db->name('audit_log')->field('audit_source,COUNT(*) AS count')->group('audit_source')->select()->toArray();

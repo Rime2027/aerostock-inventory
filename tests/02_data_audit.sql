@@ -155,8 +155,9 @@ FROM (
     AND (SELECT COUNT(*) FROM part_stock WHERE quantity<0)=0
     AND (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND CONSTRAINT_TYPE='CHECK')=12
     AND (SELECT COUNT(*) FROM audit_log WHERE audit_source NOT IN ('app','sample','seed'))=0
+    AND (SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND ACTION_STATEMENT LIKE '%operator_account%')=39
 
-  UNION ALL SELECT 'S16', '基线日志290条=287条seed初始化INSERT+临时工人261999的3条sample INSERT/UPDATE/DELETE；含全部13张业务表；审计来源、changed_fields与实际变化列正确；UPDATE仅记录字段变化',
+  UNION ALL SELECT 'S16', '基线日志290条=287条seed初始化INSERT+临时工人261999的3条sample INSERT/UPDATE/DELETE；含全部13张业务表；审计来源、changed_fields与实际变化列正确；UPDATE仅记录字段变化；operator_account列、索引存在且基线/种子为NULL',
     (SELECT COUNT(*) FROM audit_log WHERE operation_type='INSERT')=288
     AND (SELECT COUNT(*) FROM audit_log WHERE operation_type='UPDATE')=1
     AND (SELECT COUNT(*) FROM audit_log WHERE operation_type='DELETE')=1
@@ -177,6 +178,9 @@ FROM (
     AND (SELECT changed_fields FROM audit_log WHERE record_key='261999' AND operation_type='UPDATE')='job_type'
     AND (SELECT COUNT(*) FROM audit_log WHERE operation_type='UPDATE' AND (changed_fields IS NULL OR changed_fields=''))=0
     AND (SELECT COUNT(*) FROM audit_log WHERE operation_type<>'UPDATE' AND changed_fields IS NOT NULL)=0
+    AND (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='audit_log' AND COLUMN_NAME='operator_account')=1
+    AND (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='audit_log' AND INDEX_NAME='idx_audit_account_time')=2
+    AND (SELECT COUNT(*) FROM audit_log WHERE operator_account IS NULL)=290
     AND (SELECT COUNT(*) FROM worker WHERE worker_id='261999')=0
 
   UNION ALL SELECT 'S17', '三个中文业务账号及权限正确：超级管理员全库全权；管理员可读13张业务表与audit_log（仅SELECT），只能新增员工或更新在职状态/离职日期，不能改员工资料或DELETE；只读用户仅可读13张业务表、不可读audit_log',

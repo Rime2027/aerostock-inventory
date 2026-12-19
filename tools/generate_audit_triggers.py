@@ -8,6 +8,8 @@ v1.0 审计规则：
   - UPDATE 前后各字段均相同（<=>）时不写日志，避免空变更噪声；
   - audit_source: app=业务操作, sample=演示种子样例, seed=初始化数据；
     seed 脚本通过会话变量 @audit_source 标记来源，正常应用写入默认为 app；
+  - operator_name 保留 MySQL 当前会话用户（角色账号）；operator_account 记录应用设置的
+    实际后台登录账号 @audit_account，无后台会话的种子/直连SQL为 NULL；
   - changed_fields 仅对实际 UPDATE 记录被改动的列名（逗号分隔）。
 """
 
@@ -66,9 +68,10 @@ def build_sql() -> str:
         "-- 执行顺序：01_create_drone_inventory.sql → 本脚本 → 02_seed_demo_data.sql → 03_users_and_permissions.sql",
         "-- 用法：mysql -u root -p --default-character-set=utf8mb4 drone_inventory < 本文件",
         "-- 日志表audit_log不由触发器自我记录，避免递归；日志写入使用定义者root权限。",
-        "-- 每条日志：表名、操作、业务主键、操作人、来源、实际变化列、时间、旧值JSON、新值JSON。",
+        "-- 每条日志：表名、操作、业务主键、数据库角色账号、实际后台账号、来源、实际变化列、时间、旧值JSON、新值JSON。",
         "-- UPDATE仅在至少一个字段实际变化时记录（NULL安全比较），无变化的UPDATE不产生日志。",
         "-- audit_source由会话变量@audit_source决定：app(默认业务)/sample(演示样例)/seed(初始化)。",
+        "-- operator_account取NULLIF(@audit_account,'')：应用每次连接设置为当前BuildAdmin登录名；未设置时为NULL。",
         "-- ============================================================",
         "",
         "USE `drone_inventory`;",
@@ -86,22 +89,22 @@ def build_sql() -> str:
             f"-- {table} 表：新增 / 修改 / 删除日志",
             f"CREATE TRIGGER `{trigger_name(table, 'insert')}` AFTER INSERT ON `{table}` FOR EACH ROW",
             "INSERT INTO `audit_log`",
-            "  (`table_name`,`operation_type`,`record_key`,`operator_name`,`audit_source`,`changed_fields`,`old_data`,`new_data`)",
-            f"VALUES ('{table}','INSERT',{key_sql('NEW', pk)},SUBSTRING_INDEX(USER(),'@',1),COALESCE(@audit_source,'app'),NULL,NULL,{new_json})$$",
+            "  (`table_name`,`operation_type`,`record_key`,`operator_name`,`operator_account`,`audit_source`,`changed_fields`,`old_data`,`new_data`)",
+            f"VALUES ('{table}','INSERT',{key_sql('NEW', pk)},SUBSTRING_INDEX(USER(),'@',1),NULLIF(@audit_account,''),COALESCE(@audit_source,'app'),NULL,NULL,{new_json})$$",
             "",
             f"CREATE TRIGGER `{trigger_name(table, 'update')}` AFTER UPDATE ON `{table}` FOR EACH ROW",
             "BEGIN",
             f"  IF NOT ({changed_condition(columns)}) THEN",
             "    INSERT INTO `audit_log`",
-            "      (`table_name`,`operation_type`,`record_key`,`operator_name`,`audit_source`,`changed_fields`,`old_data`,`new_data`)",
-            f"    VALUES ('{table}','UPDATE',{key_sql('NEW', pk)},SUBSTRING_INDEX(USER(),'@',1),COALESCE(@audit_source,'app'),{changed_fields_sql(columns)},{old_json},{new_json});",
+            "      (`table_name`,`operation_type`,`record_key`,`operator_name`,`operator_account`,`audit_source`,`changed_fields`,`old_data`,`new_data`)",
+            f"    VALUES ('{table}','UPDATE',{key_sql('NEW', pk)},SUBSTRING_INDEX(USER(),'@',1),NULLIF(@audit_account,''),COALESCE(@audit_source,'app'),{changed_fields_sql(columns)},{old_json},{new_json});",
             "  END IF;",
             "END$$",
             "",
             f"CREATE TRIGGER `{trigger_name(table, 'delete')}` AFTER DELETE ON `{table}` FOR EACH ROW",
             "INSERT INTO `audit_log`",
-            "  (`table_name`,`operation_type`,`record_key`,`operator_name`,`audit_source`,`changed_fields`,`old_data`,`new_data`)",
-            f"VALUES ('{table}','DELETE',{key_sql('OLD', pk)},SUBSTRING_INDEX(USER(),'@',1),COALESCE(@audit_source,'app'),NULL,{old_json},NULL)$$",
+            "  (`table_name`,`operation_type`,`record_key`,`operator_name`,`operator_account`,`audit_source`,`changed_fields`,`old_data`,`new_data`)",
+            f"VALUES ('{table}','DELETE',{key_sql('OLD', pk)},SUBSTRING_INDEX(USER(),'@',1),NULLIF(@audit_account,''),COALESCE(@audit_source,'app'),NULL,{old_json},NULL)$$",
             "",
         ]
     lines += ["DELIMITER ;", ""]

@@ -80,7 +80,7 @@ class Dashboard extends Base
         );
 
         $recentLogs = $canViewLogs ? $db->query(
-            "SELECT log_id,table_name,operation_type,record_key,operator_name,operation_time
+        "SELECT log_id,table_name,operation_type,record_key,operator_name,operator_account,operation_time
              FROM audit_log
              WHERE operation_type<>'INSERT' OR operator_name<>'root'
              ORDER BY log_id DESC LIMIT 5"

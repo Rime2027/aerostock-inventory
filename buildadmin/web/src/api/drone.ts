@@ -18,6 +18,26 @@ export function getPartCatalog() {
     return createAxios({ url: '/admin/drone.Catalog/parts', method: 'get' })
 }
 
+export function getOrganization() {
+    return createAxios({ url: '/admin/drone.Organization/index', method: 'get' })
+}
+
+export function saveFactory(data: anyObj) {
+    return createAxios(
+        { url: '/admin/drone.Organization/saveFactory', method: 'post', data },
+        { showSuccessMessage: true, loading: true },
+        { text: '正在保存工厂信息…' }
+    )
+}
+
+export function saveWorkshop(data: anyObj) {
+    return createAxios(
+        { url: '/admin/drone.Organization/saveWorkshop', method: 'post', data },
+        { showSuccessMessage: true, loading: true },
+        { text: '正在保存车间信息…' }
+    )
+}
+
 export function getStockList(type: 'product' | 'part') {
     return createAxios({ url: '/admin/drone.Stock/index', method: 'get', params: { type } })
 }

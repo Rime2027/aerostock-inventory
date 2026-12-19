@@ -1,0 +1,1042 @@
+/* ============================================================
+   AeroStock · Dark cockpit theme
+   仅作用于 html.dark；配色以深海军蓝为底，保留航空蓝、青绿、琥珀语义色。
+   通过更具体的 html.dark 选择器覆盖业务页原有的浅色实拍样式，不改变浅色模式。
+   ============================================================ */
+
+html.dark {
+    color-scheme: dark;
+    --aero-bg: #080f1b;
+    --aero-surface: #111c2e;
+    --aero-surface-2: #162439;
+    --aero-surface-3: #1b2d45;
+    --aero-surface-hover: #1a2c44;
+    --aero-line: #25374e;
+    --aero-line-soft: #1c2c41;
+    --aero-ink: #edf4ff;
+    --aero-ink-2: #cbd9ea;
+    --aero-muted: #91a5bd;
+    --aero-faint: #7086a0;
+    --aero-blue: #65a8ff;
+    --aero-blue-soft: rgba(59, 130, 246, .16);
+    --aero-teal: #5eead4;
+    --aero-teal-soft: rgba(20, 184, 166, .14);
+    --aero-amber: #fbbf24;
+    --aero-amber-soft: rgba(245, 158, 11, .14);
+    --aero-violet: #c4b5fd;
+    --aero-violet-soft: rgba(139, 92, 246, .16);
+    --aero-red: #fca5a5;
+    --aero-red-soft: rgba(239, 68, 68, .14);
+
+    --ba-bg-color: var(--aero-bg);
+    --ba-border-color: var(--aero-line);
+    --aero-border: var(--aero-line);
+    --el-color-primary: #4f93f5;
+    --el-color-primary-light-3: #73adff;
+    --el-color-primary-light-5: #4f93f5;
+    --el-color-primary-light-7: rgba(79, 147, 245, .36);
+    --el-color-primary-light-8: rgba(79, 147, 245, .24);
+    --el-color-primary-light-9: rgba(79, 147, 245, .14);
+    --el-color-primary-dark-2: #3b82f6;
+    --el-bg-color: var(--aero-surface);
+    --el-bg-color-page: var(--aero-bg);
+    --el-bg-color-overlay: #152338;
+    --el-fill-color-blank: var(--aero-surface);
+    --el-fill-color-light: #17263a;
+    --el-fill-color-lighter: #142237;
+    --el-fill-color: #192a40;
+    --el-fill-color-dark: #1d3048;
+    --el-fill-color-darker: #21364f;
+    --el-border-color: #2a3d55;
+    --el-border-color-light: #26384e;
+    --el-border-color-lighter: #223247;
+    --el-border-color-extra-light: #1d2c41;
+    --el-text-color-primary: var(--aero-ink);
+    --el-text-color-regular: var(--aero-ink-2);
+    --el-text-color-secondary: var(--aero-muted);
+    --el-text-color-placeholder: #6f839b;
+    --el-text-color-disabled: #596d85;
+    --el-mask-color: rgba(4, 10, 19, .68);
+    --el-mask-color-extra-light: rgba(4, 10, 19, .36);
+}
+
+html.dark body,
+html.dark #app {
+    color: var(--aero-ink-2);
+    background-color: var(--aero-bg);
+}
+
+html.dark .layout-main {
+    background: radial-gradient(circle at 84% -10%, rgba(37, 99, 235, .085), transparent 36%), var(--aero-bg) !important;
+}
+
+/* ---------- 顶部页签栏 / 右上角工具 ---------- */
+html.dark .content-wrapper > .layout-header,
+html.dark .content-wrapper .nav-bar {
+    background: #0d1726 !important;
+    border-color: var(--aero-line) !important;
+}
+
+html.dark .content-wrapper .nav-bar .nav-tabs .ba-nav-tab {
+    color: #8198b2 !important;
+}
+
+html.dark .content-wrapper .nav-bar .nav-tabs .ba-nav-tab.active {
+    color: #e8f2ff !important;
+    border-bottom-color: #5b9bff !important;
+}
+
+html.dark .content-wrapper .nav-bar .nav-tabs .ba-nav-tab:hover {
+    color: #d7e8fb !important;
+    background: #14233a !important;
+}
+
+html.dark .content-wrapper .nav-bar .nav-menu-icon,
+html.dark .content-wrapper .nav-bar .svg-icon,
+html.dark .content-wrapper .nav-bar .el-icon {
+    color: #9bb0c9 !important;
+}
+
+html.dark .content-wrapper .nav-bar .nav-menu-icon:hover {
+    color: #e2efff !important;
+}
+
+html.dark .layout-aside-Default:not(.shrink),
+html.dark .layout-aside-Classic,
+html.dark .layout-aside-Double {
+    background: linear-gradient(180deg, #081524 0%, #0b192b 100%) !important;
+    border-right-color: #15263b !important;
+}
+
+html.dark .el-backtop {
+    color: #a9c5e6;
+    background: var(--aero-surface-2);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Element Plus：弹层、表格、表单、分页 ---------- */
+html.dark .el-dialog,
+html.dark .el-drawer,
+html.dark .el-message-box {
+    background: var(--aero-surface);
+    border-color: var(--aero-line);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .42);
+}
+
+html.dark .el-overlay {
+    background-color: rgba(3, 8, 16, .7);
+}
+
+html.dark .el-dialog__title,
+html.dark .el-drawer__header,
+html.dark .el-message-box__title {
+    color: var(--aero-ink);
+}
+
+html.dark .el-popper.is-light,
+html.dark .el-select-dropdown,
+html.dark .el-dropdown__popper {
+    background: #152338;
+    border-color: var(--aero-line);
+}
+
+html.dark .el-select-dropdown__item {
+    color: var(--aero-ink-2);
+}
+
+html.dark .el-select-dropdown__item.is-hovering,
+html.dark .el-select-dropdown__item:hover {
+    background: #1d314a;
+}
+
+html.dark .el-select-dropdown__item.is-selected {
+    color: var(--aero-blue);
+}
+
+html.dark .el-loading-mask {
+    background-color: rgba(8, 15, 27, .78);
+}
+
+html.dark .drone-page .el-table {
+    --el-table-bg-color: var(--aero-surface);
+    --el-table-tr-bg-color: var(--aero-surface);
+    --el-table-header-bg-color: #152338;
+    --el-table-row-hover-bg-color: #192b43;
+    --el-table-border-color: #223349;
+    --el-table-header-text-color: #8fa4bd;
+    --el-table-text-color: #c6d6e8;
+    --el-table-expanded-cell-bg-color: var(--aero-surface);
+    --el-table-current-row-bg-color: #1b304a;
+}
+
+html.dark .drone-page .el-table th.el-table__cell {
+    background: #152338;
+    color: #8fa4bd;
+    border-bottom-color: #293b52;
+}
+
+html.dark .drone-page .el-table td.el-table__cell {
+    border-bottom-color: #203148;
+}
+
+html.dark .el-table__empty-text,
+html.dark .el-empty__description p {
+    color: var(--aero-muted);
+}
+
+html.dark .el-input__wrapper,
+html.dark .el-select__wrapper,
+html.dark .el-textarea__inner,
+html.dark .el-input-number .el-input__wrapper {
+    background-color: #0f1b2d;
+    box-shadow: 0 0 0 1px #2a3d55 inset;
+    color: var(--aero-ink);
+}
+
+html.dark .drone-page .el-input__wrapper,
+html.dark .drone-page .el-select__wrapper {
+    box-shadow: 0 0 0 1px #2a3d55 inset;
+}
+
+html.dark .el-input__inner,
+html.dark .el-textarea__inner {
+    color: var(--aero-ink);
+}
+
+html.dark .el-input__inner::placeholder,
+html.dark .el-textarea__inner::placeholder,
+html.dark .el-select__placeholder {
+    color: #7187a1;
+}
+
+html.dark .el-input__wrapper.is-focus,
+html.dark .el-select__wrapper.is-focused {
+    box-shadow: 0 0 0 1px #4f93f5 inset, 0 0 0 3px rgba(79, 147, 245, .13) !important;
+}
+
+html.dark .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.is-text):not(.is-link) {
+    background: #16263b;
+    border-color: #2b4059;
+    color: #c7d8ec;
+}
+
+html.dark .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.is-text):not(.is-link):hover {
+    background: #1c314a;
+    border-color: #3a5678;
+    color: #e4f0ff;
+}
+
+html.dark .el-button.is-text,
+html.dark .el-button.is-link {
+    color: var(--aero-blue);
+}
+
+html.dark .drone-page .el-button--primary:not(.is-disabled) {
+    --el-button-bg-color: #3278df;
+    --el-button-border-color: #3278df;
+    --el-button-text-color: #ffffff;
+    --el-button-hover-bg-color: #438cef;
+    --el-button-hover-border-color: #438cef;
+    --el-button-hover-text-color: #ffffff;
+    --el-button-active-bg-color: #2869c9;
+    --el-button-active-border-color: #2869c9;
+}
+
+html.dark .drone-page .el-button--primary.is-disabled,
+html.dark .org-warning-dialog .el-button--primary.is-disabled {
+    --el-button-disabled-bg-color: #1b3555;
+    --el-button-disabled-border-color: #274a72;
+    --el-button-disabled-text-color: #7898bb;
+}
+
+html.dark .drone-page .el-pagination {
+    --el-pagination-bg-color: #16263b;
+    --el-pagination-button-bg-color: #16263b;
+    --el-pagination-button-color: #a9bdd5;
+    --el-pagination-hover-color: #8ec0ff;
+    --el-pagination-text-color: #a9bdd5;
+}
+
+html.dark .el-pagination.is-background .el-pager li.is-active {
+    background: #347ce7;
+    color: #fff;
+}
+
+html.dark .el-message {
+    background: #152338;
+    border-color: #2a3d55;
+}
+
+/* ---------- 公共业务页头 / 卡片 / 筛选 ---------- */
+html.dark .drone-page {
+    color: var(--aero-ink-2);
+}
+
+html.dark .drone-hero-strip {
+    color: var(--aero-ink);
+}
+
+html.dark .drone-hero-strip .hero-kicker {
+    color: #69b4ff;
+}
+
+html.dark .drone-hero-strip p {
+    color: var(--aero-muted);
+}
+
+html.dark .drone-hero-strip .hero-chip {
+    color: #a9bed7;
+    background: #111e30;
+    border-color: #24374e;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+}
+
+html.dark .drone-surface {
+    background: var(--aero-surface);
+    border-color: var(--aero-line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+}
+
+html.dark .drone-page .muted {
+    color: var(--aero-muted);
+}
+
+html.dark .filter-reset-btn {
+    color: #a8bad1;
+    background: #132135;
+    border-color: #293c54;
+}
+
+html.dark .filter-reset-btn:hover:not(:disabled) {
+    color: #8ec3ff;
+    border-color: #3c6ea9;
+    background: #182b45;
+}
+
+html.dark .filter-reset-btn:disabled {
+    color: #586d86;
+    border-color: #203045;
+    background: #101c2d;
+}
+
+html.dark .filter-reset-btn em {
+    background: #3b82f6;
+}
+
+html.dark .filter-reset-btn:disabled em {
+    background: #33465d;
+}
+
+html.dark .drone-page .filter-toolbar-surface {
+    background: #0f1a2b;
+    border-color: #223349;
+}
+
+html.dark .filter-empty {
+    color: var(--aero-muted);
+}
+
+html.dark .filter-empty strong {
+    color: var(--aero-ink-2);
+}
+
+html.dark .filter-empty button {
+    color: #8dc1ff;
+    background: #16263b;
+    border-color: #2f4e76;
+}
+
+/* 通用弹窗的浅色细分隔线 */
+html.dark .worker-edit-dialog .el-dialog__header,
+html.dark .worker-edit-dialog .el-dialog__footer {
+    border-color: var(--aero-line);
+}
+
+/* ---------- 工作台 ---------- */
+html.dark .drone-dashboard {
+    --ink: var(--aero-ink);
+    --muted: var(--aero-muted);
+    --line: var(--aero-line);
+    --surface: var(--aero-surface);
+    color: var(--aero-ink);
+}
+
+html.dark .drone-dashboard .hero-copy h1 {
+    color: var(--aero-ink) !important;
+}
+
+html.dark .drone-dashboard .hero-btn.ghost {
+    color: #c1d6ee !important;
+    background: #132136 !important;
+    border-color: #2a405b !important;
+}
+
+html.dark .drone-dashboard .hero-btn.ghost:hover {
+    color: #e8f3ff !important;
+    background: #1b2e48 !important;
+    border-color: #42658f !important;
+}
+
+html.dark .drone-dashboard .kpi-card {
+    background: linear-gradient(145deg, #121f32 0%, #101b2d 100%);
+    border-color: #22344b;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .17);
+}
+
+html.dark .drone-dashboard .kpi-card:hover {
+    border-color: #2e4765;
+    box-shadow: 0 13px 30px rgba(0, 0, 0, .28);
+}
+
+html.dark .drone-dashboard .kpi-label { color: #9cb0c9; }
+html.dark .drone-dashboard .kpi-value { color: #f1f7ff; }
+html.dark .drone-dashboard .kpi-value small { color: #8da1ba; }
+html.dark .drone-dashboard .kpi-foot { color: #8095ae; }
+html.dark .drone-dashboard .sep { color: #40546e; }
+html.dark .drone-dashboard .kpi-blue .kpi-icon { color: #70b0ff; background: rgba(59, 130, 246, .17); }
+html.dark .drone-dashboard .kpi-teal .kpi-icon { color: #5eead4; background: rgba(20, 184, 166, .15); }
+html.dark .drone-dashboard .kpi-violet .kpi-icon { color: #c4b5fd; background: rgba(139, 92, 246, .17); }
+html.dark .drone-dashboard .kpi-amber .kpi-icon { color: #fbbf24; background: rgba(245, 158, 11, .15); }
+
+html.dark .drone-dashboard .surface {
+    background: linear-gradient(155deg, #111e31 0%, #101a2b 100%);
+    border-color: #22344b;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+}
+
+html.dark .drone-dashboard .surface-head h2,
+html.dark .drone-dashboard .donut-title strong,
+html.dark .drone-dashboard .legend-row b,
+html.dark .drone-dashboard .factory-name,
+html.dark .drone-dashboard .factory-stock b,
+html.dark .drone-dashboard .rank-name,
+html.dark .drone-dashboard .rank-value,
+html.dark .drone-dashboard .alert-name,
+html.dark .drone-dashboard .activity-text b,
+html.dark .drone-dashboard .activity-text em {
+    color: #dbe8f8;
+}
+
+html.dark .drone-dashboard .surface-head p,
+html.dark .drone-dashboard .donut-title small,
+html.dark .drone-dashboard .donut-hole span,
+html.dark .drone-dashboard .legend-row span,
+html.dark .drone-dashboard .legend-row em,
+html.dark .drone-dashboard .factory-name small,
+html.dark .drone-dashboard .factory-stock small,
+html.dark .drone-dashboard .alert-name small,
+html.dark .drone-dashboard .alert-qty small,
+html.dark .drone-dashboard .activity-text,
+html.dark .drone-dashboard .activity-text small {
+    color: #8ea3bc;
+}
+
+html.dark .drone-dashboard .donut-hole {
+    background: #101c2e;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(125, 170, 225, .08);
+}
+
+html.dark .drone-dashboard .donut-hole strong { color: #eef6ff; }
+html.dark .drone-dashboard .donut::after { box-shadow: inset 0 0 0 1px rgba(174, 205, 239, .08); }
+html.dark .drone-dashboard .donut-divider { background: linear-gradient(180deg, transparent, #263a53 20%, #263a53 80%, transparent); }
+
+html.dark .drone-dashboard .live-pill {
+    color: #5eead4;
+    background: rgba(20, 184, 166, .14);
+}
+
+html.dark .drone-dashboard .tiny-chip,
+html.dark .drone-dashboard .factory-tags em,
+html.dark .drone-dashboard .rank-name small,
+html.dark .drone-dashboard .rank-bar {
+    color: #8fa5be;
+    background: #192a40;
+}
+
+html.dark .drone-dashboard .factory-item:hover {
+    background: #172940;
+}
+
+html.dark .drone-dashboard .factory-badge { color: #7dbbff; background: rgba(59, 130, 246, .16); }
+html.dark .drone-dashboard .factory-badge.fb-1 { color: #5eead4; background: rgba(20, 184, 166, .14); }
+html.dark .drone-dashboard .factory-badge.fb-2 { color: #c4b5fd; background: rgba(139, 92, 246, .17); }
+html.dark .drone-dashboard .factory-arrow,
+html.dark .drone-dashboard .rank-index { color: #536982; }
+html.dark .drone-dashboard .rank-index.top { color: #70b0ff; }
+html.dark .drone-dashboard .warn-count { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+html.dark .drone-dashboard .alert-icon { background: rgba(245, 158, 11, .16); color: #fbbf24; }
+html.dark .drone-dashboard .alert-qty { color: #fbbf24; }
+html.dark .drone-dashboard .card-bottom-link { color: #90a6c0; border-top-color: #203149; }
+html.dark .drone-dashboard .card-bottom-link:hover { color: #7db8ff; }
+html.dark .drone-dashboard .icon-ghost { color: #9bb0c9; background: #15243a; border-color: #293d55; }
+html.dark .drone-dashboard .icon-ghost:hover { color: #85bdff; background: #1a304c; border-color: #3e68a0; }
+html.dark .drone-dashboard .drone-footnote { color: #7389a3; }
+
+/* ---------- 成品 / 零件库存工作区 ---------- */
+html.dark .stock-page { color: var(--aero-ink-2); }
+html.dark .stock-page .readonly-tip { color: #a6bcd6; background: #132238; border-color: #243a55; }
+html.dark .stock-page .readonly-icon { color: #dbeafe; background: #3a506d; }
+html.dark .stock-page .overview-warehouse { background: linear-gradient(150deg, #121f33, #101a2c); border-color: #22354c; box-shadow: 0 8px 22px rgba(0, 0, 0, .16); }
+html.dark .stock-page .wh-share,
+html.dark .stock-page .wh-name small,
+html.dark .stock-page .wh-bottom span { color: #8298b2; }
+html.dark .stock-page .wh-name,
+html.dark .stock-page .wh-bottom strong { color: #e7f1fd; }
+html.dark .stock-page .wh-progress { background: #1b2c43; }
+html.dark .stock-page .wh-code { color: #77b6ff; background: rgba(59, 130, 246, .16); }
+html.dark .stock-page .wh-1 .wh-code { color: #5eead4; background: rgba(20, 184, 166, .14); }
+html.dark .stock-page .wh-2 .wh-code { color: #c4b5fd; background: rgba(139, 92, 246, .17); }
+html.dark .stock-page .wh-1 .wh-share { color: #84b9b7; }
+html.dark .stock-page .wh-2 .wh-share { color: #aaa4cc; }
+html.dark .stock-page .stock-table-card { background: var(--aero-surface); }
+html.dark .stock-page .table-top h2 { color: var(--aero-ink); }
+html.dark .stock-page .table-top p,
+html.dark .stock-page .selected-hint,
+html.dark .stock-page .table-footer { color: var(--aero-muted); }
+html.dark .stock-page .stock-result-badge { background: var(--aero-blue-soft); color: #9db7d8; }
+html.dark .stock-page .stock-result-badge b { color: #7db8ff; }
+html.dark .stock-page .stock-result-badge em { color: #8fa8c5; border-left-color: #2b4463; }
+html.dark .stock-page .icon-button { background: #15243a; border-color: #293d55; color: #9bb0c9; }
+html.dark .stock-page .icon-button:hover { color: #8dc1ff; border-color: #3c6da8; background: #1a304d; }
+html.dark .stock-page .stock-filter-row { background: #0e192a; border-color: #223349; }
+html.dark .stock-page .level-tabs { background: #142237; border-color: #263a52; }
+html.dark .stock-page .level-tabs button { color: #91a6bf; }
+html.dark .stock-page .level-tabs button:hover { color: #b9d8ff; background: rgba(95, 140, 200, .12); }
+html.dark .stock-page .level-tabs button.active { color: #8bc2ff; background: #223752; box-shadow: 0 1px 4px rgba(0, 0, 0, .28); }
+html.dark .stock-page .level-tabs button.active em { color: #a4d0ff; background: rgba(59, 130, 246, .26); }
+html.dark .stock-page .wh-dot { background: rgba(59,130,246,.16); color:#7dbbff; }
+html.dark .stock-page .wh-dot.dot-1 { background:rgba(20,184,166,.14); color:#5eead4; }
+html.dark .stock-page .wh-dot.dot-2 { background:rgba(139,92,246,.17); color:#c4b5fd; }
+html.dark .stock-page .item-icon { color:#9bb0c9; background:#192a40; }
+html.dark .stock-page .item-icon.specialized { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .stock-page .cell-main { color:#dce9f8; }
+html.dark .stock-page .cell-sub { color:#8ba0b9; }
+html.dark .stock-page .soft-tag { color:#b8cce3; background:#1a2b41; }
+html.dark .stock-page .soft-tag.tag-industry { color:#5eead4; background:rgba(20,184,166,.14); }
+html.dark .stock-page .price-text { color:#b6c9de; }
+html.dark .stock-page .qty-cell strong { color:#e7f1fd; }
+html.dark .stock-page .qty-cell small { color:#879db7; }
+html.dark .stock-page .qty-cell em { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .stock-page .qty-mid em { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .stock-page .qty-low em { color:#fca5a5; background:rgba(239,68,68,.15); }
+html.dark .stock-page .qty-low strong { color:#fca5a5; }
+html.dark .stock-page .adjust-link { color:#82b9ff; }
+html.dark .stock-page .adjust-link:hover { color:#b1d4ff; }
+
+html.dark .adjust-context,
+html.dark .selected-chip {
+    background: #0f1a2b;
+    border-color: #223349;
+}
+
+html.dark .adjust-context strong,
+html.dark .batch-summary strong { color: #e5effb; }
+html.dark .adjust-context small,
+html.dark .batch-summary small { color: #8ca1ba; }
+html.dark .adjust-item-icon,
+html.dark .batch-count { color: #7dbbff; background: rgba(59,130,246,.16); }
+html.dark .mode-tabs { background: #0f1b2d; }
+html.dark .mode-tabs button { color: #8fa4bd; }
+html.dark .mode-tabs button.active { color: #93c5fd; background: #223752; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+html.dark .amount-row label,
+html.dark .batch-impact { color: #a7bcd4; }
+html.dark .preview-line { color: #95abc5; background: rgba(14, 116, 144, .16); }
+html.dark .preview-line strong { color: #7dd3fc; }
+html.dark .preview-line strong small { color: #8fb2c7; }
+html.dark .preview-line.danger { background: rgba(220, 38, 38, .13); }
+html.dark .dialog-note { color: #8fa4bd; }
+html.dark .dialog-note > span { background: #22364e; color: #a9bdd5; }
+html.dark .dialog-note.danger { color: #fca5a5; }
+html.dark .dialog-note.danger > span { background: rgba(239,68,68,.16); color: #fca5a5; }
+html.dark .selected-chip { color:#b9cce2; }
+html.dark .selected-chip small { color:#859ab3; }
+html.dark .more-chip { color:#82b9ff; background:rgba(59,130,246,.16); }
+html.dark .impact-tags span { color:#b8cce3; background:#192a40; }
+html.dark .impact-tags b { color:#7db8ff; }
+
+/* ---------- 工人信息 / 离职员工 ---------- */
+html.dark .workers-page { color: var(--aero-ink-2); }
+html.dark .workers-page .readonly-tip { color:#a6bcd6; background:#132238; border-color:#243a55; }
+html.dark .workers-page .readonly-icon { color:#dbeafe; background:#3a506d; }
+html.dark .workers-page .worker-stat {
+    background: linear-gradient(145deg, #121f32, #101a2b);
+    border-color: #22344b;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+}
+html.dark .workers-page .worker-stat-icon { color:#77b6ff; background:rgba(59,130,246,.16); }
+html.dark .workers-page .ws-1 .worker-stat-icon { color:#5eead4; background:rgba(20,184,166,.14); }
+html.dark .workers-page .ws-2 .worker-stat-icon { color:#c4b5fd; background:rgba(139,92,246,.17); }
+html.dark .workers-page .worker-stat small { color:#9bb0c9; }
+html.dark .workers-page .worker-stat strong { color:#f1f7ff; }
+html.dark .workers-page .worker-stat strong em { color:#8fa4bd; }
+html.dark .workers-page .worker-stat-note { color:#879cb5; }
+html.dark .workers-page .table-top h2 { color:#edf4ff; }
+html.dark .workers-page .table-top p,
+html.dark .workers-page .table-footer { color:#8ca1ba; }
+html.dark .workers-page .result-badge { background:rgba(59,130,246,.15); color:#9ab4d2; }
+html.dark .workers-page .result-badge b { color:#7dbbff; }
+html.dark .workers-page .result-badge em { color:#8fa8c5; border-left-color:#2b4463; }
+html.dark .workers-page .action-count { color:#b7cbe1; background:#1a2c43; }
+html.dark .workers-page .icon-button { background:#15243a; border-color:#293d55; color:#9bb0c9; }
+html.dark .workers-page .icon-button:hover { color:#8dc1ff; border-color:#3c6da8; background:#1a304d; }
+html.dark .workers-page .worker-filters { background:#0e192a; border-color:#223349; }
+html.dark .workers-page .input-icon { color:#7e94ae; }
+html.dark .workers-page .worker-id { color:#a8c7ee; background:#172b44; }
+html.dark .workers-page .person-name { color:#e8f2ff; }
+html.dark .workers-page .copy-name-btn { color:#7188a3; }
+html.dark .workers-page .copy-name-btn:hover { color:#88c0ff; background:#1a304d; }
+html.dark .workers-page .copy-name-btn:active { color:#b9dcff; background:#223b58; }
+html.dark .workers-page .gender-pill.male { color:#7dbbff; background:rgba(59,130,246,.16); }
+html.dark .workers-page .gender-pill.female { color:#f9a8d4; background:rgba(236,72,153,.15); }
+html.dark .workers-page .age-text { color:#a9bed7; }
+html.dark .workers-page .age-text small { color:#8297b1; }
+html.dark .workers-page .job-tag.qa { color:#5eead4; background:rgba(20,184,166,.14); }
+html.dark .workers-page .job-tag.test { color:#c4b5fd; background:rgba(139,92,246,.17); }
+html.dark .workers-page .job-tag.assemble { color:#86bdff; background:rgba(59,130,246,.16); }
+html.dark .workers-page .job-tag.other { color:#b9cce2; background:#1a2b41; }
+html.dark .workers-page .workshop-cell > span { color:#b2c5dc; }
+html.dark .workers-page .workshop-cell b { color:#dbe9fb; }
+html.dark .workers-page .status-tag.active { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .workers-page .status-tag.resigned { color:#9fb0c5; background:#1a2b41; }
+html.dark .workers-page .status-tag.active i { background:#34d399; }
+html.dark .workers-page .status-tag.resigned i { background:#8195ad; }
+html.dark .workers-page .date-text { color:#b1c4da; }
+html.dark .workers-page .date-text.empty { color:#5e738b; }
+html.dark .workers-page .leave-date.is-left { color:#f87171; }
+html.dark .workers-page .row-link { color:#7dbbff; }
+html.dark .workers-page .row-link.resign-link { color:#f2ad4f; }
+html.dark .workers-page .row-link.locked { color:#62778f; }
+html.dark .workers-page .row-sep { color:#31455d; }
+
+html.dark .worker-edit-dialog { background: var(--aero-surface); }
+html.dark .worker-edit-dialog .dialog-mark { color:#78b6ff; background:rgba(59,130,246,.16); }
+html.dark .worker-edit-dialog .dialog-mark.editing { color:#5eead4; background:rgba(20,184,166,.14); }
+html.dark .worker-edit-dialog .dialog-mark.resigning { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .worker-edit-dialog .worker-dialog-title h3 { color:#edf4ff; }
+html.dark .worker-edit-dialog .worker-dialog-title p { color:#8da2bb; }
+html.dark .worker-edit-dialog .dialog-status.active { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .worker-edit-dialog .dialog-status.resigned { color:#a4b5ca; background:#1a2b41; }
+html.dark .worker-edit-dialog .form-section-title span { color:#d7e4f4; }
+html.dark .worker-edit-dialog .form-section-title em { color:#8499b2; }
+html.dark .worker-edit-dialog .worker-form .el-form-item__label { color:#a9bdd6; }
+html.dark .worker-edit-dialog .worker-form .el-input__wrapper,
+html.dark .worker-edit-dialog .worker-form .el-select__wrapper { background:#0f1b2d; box-shadow:0 0 0 1px #2a3d55 inset; }
+html.dark .worker-edit-dialog .worker-form .el-input__wrapper:hover:not(.is-focus),
+html.dark .worker-edit-dialog .worker-form .el-select__wrapper:hover:not(.is-focused) { box-shadow:0 0 0 1px #42658f inset; }
+html.dark .worker-edit-dialog .worker-form .el-input__wrapper.is-focus,
+html.dark .worker-edit-dialog .worker-form .el-select__wrapper.is-focused { box-shadow:0 0 0 1px #5b9aff inset, 0 0 0 3px rgba(79,147,245,.13) !important; }
+html.dark .worker-edit-dialog .age-input .el-input__suffix { color:#879db7; }
+html.dark .worker-edit-dialog .field-hint { color:#7f94ae; }
+html.dark .worker-edit-dialog .save-tip { color:#8da2bb; }
+html.dark .worker-edit-dialog .save-tip i { background:rgba(16,185,129,.16); color:#5eead4; }
+html.dark .worker-edit-dialog .save-tip.warning i { background:rgba(245,158,11,.16); color:#fbbf24; }
+html.dark .worker-edit-dialog .resign-person,
+html.dark .worker-edit-dialog .resign-time-row strong { background:#0f1b2d; border-color:#24374e; }
+html.dark .worker-edit-dialog .resign-person strong { color:#e3effb; }
+html.dark .worker-edit-dialog .resign-person strong small,
+html.dark .worker-edit-dialog .resign-person div > span { color:#8da2bb; }
+html.dark .worker-edit-dialog .resign-time-row small,
+html.dark .worker-edit-dialog .resign-date-field label { color:#9cb1ca; }
+html.dark .worker-edit-dialog .resign-time-row strong { color:#bfd1e5; }
+html.dark .worker-edit-dialog .resign-impact { background:#0f1b2d; border-color:#223349; color:#91a6bf; }
+html.dark .worker-edit-dialog .resign-impact span { color:#8bb5e0; background:#1b314b; }
+html.dark .worker-edit-dialog .resign-error { color:#fbbf24; background:rgba(245,158,11,.14); }
+
+/* 细滚动条与系统控件深色适配 */
+html.dark * {
+    scrollbar-color: #2b4059 #0c1626;
+}
+
+html.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #0c1626;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #2b4059;
+    border-radius: 8px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #3b5675;
+}
+
+/* ---------- 审计日志与快照 ---------- */
+html.dark .logs-page { color: var(--aero-ink-2); }
+html.dark .logs-page .log-stat {
+    background: linear-gradient(145deg, #121f32, #101a2b);
+    border-color: #22344b;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+}
+html.dark .logs-page .log-stat-icon { color:#77b6ff; background:rgba(59,130,246,.16); }
+html.dark .logs-page .log-stat.insert .log-stat-icon { color:#5eead4; background:rgba(16,185,129,.15); }
+html.dark .logs-page .log-stat.update .log-stat-icon { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .logs-page .log-stat.delete .log-stat-icon { color:#fca5a5; background:rgba(239,68,68,.15); }
+html.dark .logs-page .log-stat small,
+html.dark .logs-page .log-stat strong em,
+html.dark .logs-page .log-stat-note { color:#8fa4bd; }
+html.dark .logs-page .log-stat strong { color:#eef6ff; }
+html.dark .logs-page .scope-tabs { background:#0f1b2d; border-color:#263a52; }
+html.dark .logs-page .scope-tabs button { color:#90a5be; }
+html.dark .logs-page .scope-tabs button:hover { color:#b9d8ff; background:rgba(95,140,200,.12); }
+html.dark .logs-page .scope-tabs button.active { color:#8cc4ff; background:#223752; box-shadow:0 1px 4px rgba(0,0,0,.28); }
+html.dark .logs-page .scope-tabs button.active em { color:#a5d1ff; background:rgba(59,130,246,.26); }
+html.dark .logs-page .scope-tabs em { color:#8ea3bc; background:#1a2b41; }
+html.dark .logs-page .scope-hint { color:#8ea3bc; }
+html.dark .logs-page .op-tabs { background:#0e1a2b; border:1px solid #202f44; }
+html.dark .logs-page .op-tabs button { color:#8fa4bd; }
+html.dark .logs-page .op-tabs button:hover { background:#172940; color:#c8dcf2; }
+html.dark .logs-page .op-tabs button.active { background:#223752; color:#8ec5ff; box-shadow:0 2px 7px rgba(0,0,0,.24); }
+html.dark .logs-page .op-tabs button em { color:#8095ae; }
+html.dark .logs-page .op-tabs button.active em { color:#a8d3ff; }
+html.dark .logs-page .input-icon { color:#7e94ae; }
+html.dark .logs-page .log-result-bar { color:#859ab3; }
+html.dark .logs-page .log-result-bar strong { color:#dce9f8; }
+html.dark .logs-page .result-dot { background:#40546e; }
+html.dark .logs-page .time-cell strong { color:#cbd9ea; }
+html.dark .logs-page .time-cell small { color:#859ab3; }
+html.dark .logs-page .operator-cell strong { color:#dce9f8; }
+html.dark .logs-page .operator-cell small { color:#8da2bb; }
+html.dark .logs-page .operator-avatar { color:#8ac6ff; background:rgba(59,130,246,.16); }
+html.dark .logs-page .operator-avatar.op-super { color:#c4b5fd; background:rgba(99,102,241,.18); }
+html.dark .logs-page .operator-avatar.op-manager { color:#5eead4; background:rgba(20,184,166,.14); }
+html.dark .logs-page .operator-avatar.op-root { color:#a4b5ca; background:#1a2b41; }
+html.dark .logs-page .operator-avatar.op-viewer { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .logs-page .table-tag { color:#b8cce3; background:#1a2b41; }
+html.dark .logs-page .table-raw { color:#7288a2; }
+html.dark .logs-page .op-badge.op-insert { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .logs-page .op-badge.op-update { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .logs-page .op-badge.op-delete { color:#fca5a5; background:rgba(239,68,68,.15); }
+html.dark .logs-page .record-key { color:#abc5e4; background:#15263c; border-color:#293d56; }
+html.dark .logs-page .change-summary { color:#a9bcd3; }
+html.dark .logs-page .snapshot-btn { color:#7dbbff; }
+html.dark .logs-page .log-footer { color:#859ab3; }
+html.dark .logs-page .audit-note { color:#93a9c3; background:#101e32; border-color:#22364f; }
+html.dark .logs-page .audit-note > span { color:#83bcff; background:#1b3450; }
+html.dark .logs-page .audit-note strong { color:#c7d8eb; }
+html.dark .logs-page .audit-note p { color:#8da3bc; }
+html.dark .logs-page .snap-meta { background:#101b2c; border-color:#223349; }
+html.dark .logs-page .snap-meta div { border-left-color:#283b52; }
+html.dark .logs-page .snap-meta small { color:#8196af; }
+html.dark .logs-page .snap-meta strong { color:#d6e4f5; }
+html.dark .logs-page .snap-section h3 { color:#e3eefb; }
+html.dark .logs-page .snap-section h3 small { color:#8196af; }
+html.dark .logs-page .diff-row { background:#122035; border-color:#25384f; }
+html.dark .logs-page .diff-label { color:#acc0d8; }
+html.dark .logs-page .diff-label small { color:#788da6; }
+html.dark .logs-page .diff-old { color:#fca5a5; background:rgba(239,68,68,.14); }
+html.dark .logs-page .diff-new { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .logs-page .diff-arrow,
+html.dark .logs-page .same-tip { color:#7d92ab; }
+html.dark .logs-page .json-block { background:#0d1829; border-color:#24364d; }
+html.dark .logs-page .json-block header { color:#b6cbe2; background:#14243a; border-bottom-color:#25384f; }
+html.dark .logs-page .json-block header small { color:#7e94ad; }
+html.dark .logs-page .json-block pre { color:#a9bfd9; }
+html.dark .logs-page .snap-foot { color:#8196af; border-top-color:#223349; }
+html.dark .logs-page .snap-foot button { color:#b5cbe3; background:#15263b; border-color:#2b415a; }
+
+/* ---------- 工厂与车间 ---------- */
+html.dark .organization-page { color: var(--aero-ink-2); }
+html.dark .organization-page .access-chip.can-edit { color:#5eead4; background:rgba(20,184,166,.14); border-color:rgba(20,184,166,.26); }
+html.dark .organization-page .access-chip.read-only { color:#9bb0c9; background:#142137; border-color:#263b53; }
+html.dark .organization-page .network-band {
+    background: radial-gradient(circle at 84% 0%,rgba(96,165,250,.24),transparent 34%), radial-gradient(circle at 18% 130%,rgba(45,212,191,.17),transparent 36%), linear-gradient(112deg,#0a192d 0%,#0f2f4b 56%,#162d4d 100%);
+    border: 1px solid #223b58;
+    box-shadow: 0 14px 34px rgba(0,0,0,.28);
+}
+html.dark .organization-page .site-card {
+    background: linear-gradient(155deg,#121f32 0%,#101a2b 100%);
+    border-color: #22344b;
+    box-shadow: 0 9px 24px rgba(0,0,0,.22);
+}
+html.dark .organization-page .site-card::after { opacity:.5; }
+html.dark .organization-page .site-sz { --site:#69adff; --site-second:#38bdf8; --site-soft:rgba(59,130,246,.15); --site-border:rgba(59,130,246,.3); }
+html.dark .organization-page .site-ez { --site:#5eead4; --site-second:#2dd4bf; --site-soft:rgba(20,184,166,.14); --site-border:rgba(20,184,166,.28); }
+html.dark .organization-page .site-xa { --site:#c4b5fd; --site-second:#818cf8; --site-soft:rgba(139,92,246,.17); --site-border:rgba(139,92,246,.31); }
+html.dark .organization-page .site-card .workshop-tile.is-assembly { --unit:#70adff; --unit-soft:rgba(59,130,246,.16); }
+html.dark .organization-page .site-card .workshop-tile.is-parts { --unit:#5eead4; --unit-soft:rgba(20,184,166,.14); }
+html.dark .organization-page .site-code,
+html.dark .organization-page .site-manager,
+html.dark .organization-page .site-metrics span,
+html.dark .organization-page .workshop-heading em,
+html.dark .organization-page .workshop-type { color:#8ea3bc; }
+html.dark .organization-page .site-region,
+html.dark .organization-page .site-title-row h2,
+html.dark .organization-page .site-metrics strong,
+html.dark .organization-page .workshop-id,
+html.dark .organization-page .workshop-heading { color:#e2edfb; }
+html.dark .organization-page .manager-label { color:#a1b6ce; background:#1a2c43; }
+html.dark .organization-page .site-manager strong,
+html.dark .organization-page .workshop-people > div strong { color:#b8cce3; }
+html.dark .organization-page .site-edit-btn { color:var(--site); background:var(--site-soft); border-color:var(--site-border); }
+html.dark .organization-page .site-edit-btn:hover { background:#1a304b; box-shadow:0 5px 13px rgba(0,0,0,.28); }
+html.dark .organization-page .site-metrics { background:#0e1a2b; border-color:#203148; }
+html.dark .organization-page .site-metrics > div { border-right-color:#203148; }
+html.dark .organization-page .site-metrics small { color:#8ca2bc; }
+html.dark .organization-page .workshop-tile {
+    background:linear-gradient(145deg,#142338 0%,#101c2e 100%);
+    border-color:#24374e;
+    border-left-color:var(--unit);
+}
+html.dark .organization-page .workshop-tile:hover { border-color:#345372; border-left-color:var(--unit); box-shadow:0 6px 15px rgba(0,0,0,.25); }
+html.dark .organization-page .workshop-icon { color:var(--unit); background:var(--unit-soft); }
+html.dark .organization-page .mini-edit { color:#7087a2; }
+html.dark .organization-page .mini-edit:hover { border-color:var(--site-border); background:var(--site-soft); color:var(--site); }
+html.dark .organization-page .people-avatar { color:#9bb0c9; background:#1a2c42; }
+html.dark .organization-page .workshop-people > div span,
+html.dark .organization-page .workshop-address { color:#8da3bc; }
+html.dark .organization-page .workshop-address svg { color:#748ba5; }
+html.dark .organization-page .phone-pill { color:#a9bfd8; background:#0f1c2e; }
+html.dark .organization-page .workshop-foot { border-top-color:#23354b; }
+html.dark .organization-page .worker-pill { color:var(--site); background:var(--site-soft); }
+html.dark .organization-page .cap-pill { color:#9ab0c9; background:#192a40; }
+html.dark .organization-page .org-boundary { color:#7f94ae; }
+html.dark .organization-page .org-boundary strong { color:#9db2cb; }
+html.dark .organization-page .boundary-icon { color:#8eb5df; background:#172c44; }
+
+html.dark .org-editor { color:var(--aero-ink-2); }
+html.dark .org-editor .org-form .el-form-item__label { color:#a9bdd6; }
+html.dark .org-editor .org-form .el-input__wrapper,
+html.dark .org-editor .org-form .el-textarea__inner {
+    background:#0f1b2d;
+    box-shadow:0 0 0 1px #2a3d55 inset;
+}
+html.dark .org-editor .org-form .el-input__inner,
+html.dark .org-editor .org-form .el-textarea__inner { color:#dce9f8; }
+html.dark .org-editor .org-form .el-input__inner::placeholder { color:#6f849e; }
+html.dark .org-editor .org-form .el-input__wrapper.is-focus,
+html.dark .org-editor .org-form .el-textarea__inner:focus {
+    background:#101e31;
+    box-shadow:0 0 0 1px #5b9aff inset,0 0 0 3px rgba(79,147,245,.13);
+}
+html.dark .org-editor .editor-impact { background:#101e32; border-color:#233850; }
+html.dark .org-editor .editor-impact > span { color:#8cc3ff; background:#1b3450; }
+html.dark .org-editor .editor-impact strong { color:#bfd5ed; }
+html.dark .org-editor .editor-impact p { color:#8da3bd; }
+html.dark .org-editor .editor-foot { border-top-color:#23344a; }
+html.dark .org-editor .dirty-note { color:#8095ae; }
+html.dark .org-editor .dirty-note i { background:#52677f; }
+html.dark .org-editor .dirty-note.active { color:#fbbf24; }
+html.dark .org-editor .dirty-note.active i { background:#fbbf24; box-shadow:0 0 0 3px rgba(245,158,11,.15); }
+
+html.dark .org-warning-dialog .warn-hero {
+    background: radial-gradient(circle at 92% -15%,rgba(245,158,11,.2),transparent 48%), linear-gradient(122deg,#1d1a16,#181b21);
+    border-bottom-color:#3a3328;
+}
+html.dark .org-warning-dialog .warn-icon { color:#fbbf24; background:#3a2d1c; box-shadow:0 0 0 5px rgba(245,158,11,.09); }
+html.dark .org-warning-dialog .warn-kicker { color:#bf9a66; }
+html.dark .org-warning-dialog .warn-hero h2 { color:#fff2dd; }
+html.dark .org-warning-dialog .warn-hero p { color:#af9a7e; }
+html.dark .org-warning-dialog .change-preview { background:#101b2c; border-color:#2b3a4e; }
+html.dark .org-warning-dialog .change-title { background:#172538; color:#a8bdd5; }
+html.dark .org-warning-dialog .change-title em { color:#9fc6ed; background:#223a55; }
+html.dark .org-warning-dialog .change-line { border-top-color:#24354b; }
+html.dark .org-warning-dialog .change-label { color:#8ea3bc; }
+html.dark .org-warning-dialog .change-values del { color:#fca5a5; background:rgba(239,68,68,.13); }
+html.dark .org-warning-dialog .change-values svg { color:#768ca6; }
+html.dark .org-warning-dialog .change-values ins { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .org-warning-dialog .warn-notice { background:#211d17; border-color:#4a3a23; }
+html.dark .org-warning-dialog .warn-notice > span { color:#fbbf24; background:#3a2e1e; }
+html.dark .org-warning-dialog .warn-notice strong { color:#f4d59c; }
+html.dark .org-warning-dialog .warn-notice p { color:#bda680; }
+html.dark .org-warning-dialog .warn-cancel { color:#b6c9de; background:#16263a; border-color:#2c4057; }
+html.dark .org-warning-dialog .warn-cancel:hover:not(:disabled) { background:#1b3048; border-color:#3a5879; }
+
+/* ---------- 整机档案 / BOM 抽屉 ---------- */
+html.dark .products-page { color: var(--aero-ink-2); }
+html.dark .products-page .category-tabs { background:#0f1b2d; border:1px solid #223349; }
+html.dark .products-page .category-tabs button { color:#91a6bf; }
+html.dark .products-page .category-tabs button:hover { color:#c3d8ee; }
+html.dark .products-page .category-tabs button span { color:#8fa5bd; background:#1b2d44; }
+html.dark .products-page .category-tabs button.active { color:#8cc4ff; background:#223752; box-shadow:0 2px 8px rgba(0,0,0,.26); }
+html.dark .products-page .category-tabs button.active span { color:#9fceff; background:rgba(59,130,246,.25); }
+html.dark .products-page .archive-search { background:#0f1b2d; border-color:#293d55; color:#8196af; }
+html.dark .products-page .archive-search input { color:#d9e7f7; }
+html.dark .products-page .archive-search input::placeholder { color:#7187a0; }
+html.dark .products-page .archive-search button { color:#8da2bc; }
+html.dark .products-page .result-count { color:#8da2bc; }
+html.dark .products-page .product-card {
+    background:linear-gradient(150deg,#121f32 0%,#101a2b 100%);
+    border-color:#22344b;
+    box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+html.dark .products-page .product-card:hover { border-color:#34506f; box-shadow:0 13px 29px rgba(0,0,0,.3); }
+html.dark .products-page .product-card.industry { background:linear-gradient(145deg,#102a2a 0%,#102231 42%,#101a2b 100%); border-color:#21444a; }
+html.dark .products-page .product-code { color:#8298b1; }
+html.dark .products-page .product-code strong { color:#a9bed7; }
+html.dark .products-page .cat-tag { color:#8bc3ff; background:rgba(59,130,246,.16); }
+html.dark .products-page .cat-tag.industry { color:#5eead4; background:rgba(20,184,166,.15); }
+html.dark .products-page .only-sz-tag { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .products-page .product-symbol { color:#77b6ff; background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(59,130,246,.08)); }
+html.dark .products-page .product-symbol.symbol-1 { color:#c4b5fd; background:linear-gradient(135deg,rgba(139,92,246,.24),rgba(139,92,246,.08)); }
+html.dark .products-page .product-symbol.symbol-2 { color:#5eead4; background:linear-gradient(135deg,rgba(20,184,166,.22),rgba(20,184,166,.08)); }
+html.dark .products-page .product-symbol.symbol-3 { color:#67e8f9; background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(6,182,212,.08)); }
+html.dark .products-page .product-title h3 { color:#e8f2ff; }
+html.dark .products-page .product-title span,
+html.dark .products-page .product-price small { color:#849ab3; }
+html.dark .products-page .product-price { border-bottom-color:#203149; }
+html.dark .products-page .product-price strong { color:#f1f7ff; }
+html.dark .products-page .product-price strong em { color:#96abc4; }
+html.dark .products-page .price-note { color:#7389a2; }
+html.dark .products-page .meta-block { border-left-color:#223349; }
+html.dark .products-page .meta-block span { color:#8096af; }
+html.dark .products-page .meta-block strong { color:#cbdcee; }
+html.dark .products-page .meta-block strong small { color:#8096af; }
+html.dark .products-page .product-bottom { border-top-color:#22344a; }
+html.dark .products-page .place-label { color:#7f94ad; }
+html.dark .products-page .p-sz { color:#85c0ff; background:rgba(59,130,246,.18); }
+html.dark .products-page .p-ez { color:#5eead4; background:rgba(20,184,166,.16); }
+html.dark .products-page .p-xa { color:#c4b5fd; background:rgba(139,92,246,.18); }
+html.dark .products-page .bom-btn { color:#7dbbff; }
+html.dark .products-page .bom-btn:hover { color:#b4d8ff; }
+html.dark .products-page .empty-state h3 { color:#e3eefb; }
+html.dark .products-page .empty-state p,
+html.dark .products-page .archive-footnote { color:#8297b1; }
+html.dark .products-page .empty-mark { color:#849bb4; background:#1a2c43; }
+html.dark .products-page .bom-path { background:#101b2c; border-bottom-color:#223349; color:#899eb7; }
+html.dark .products-page .bom-path em { color:#b8cce3; background:#16263b; border-color:#2b4159; }
+html.dark .products-page .bom-path .exclusive-note { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .products-page .bom-list-head { color:#8297b1; }
+html.dark .products-page .bom-row { border-bottom-color:#223349; }
+html.dark .products-page .bom-part-icon { color:#9bb0c9; background:#17283e; }
+html.dark .products-page .bom-part-icon.special { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .products-page .bom-part-info strong { color:#d3e2f4; }
+html.dark .products-page .bom-part-info small { color:#8196af; }
+html.dark .products-page .bom-qty { color:#afc3da; }
+html.dark .products-page .bom-cost { color:#e3effb; }
+html.dark .products-page .bom-foot { color:#8297b1; border-top-color:#223349; }
+html.dark .products-page .bom-close-btn { color:#b5cbe3; background:#15263b; border-color:#2b415a; }
+
+/* ---------- 零件档案与详情抽屉 ---------- */
+html.dark .parts-page { color:var(--aero-ink-2); }
+html.dark .parts-page .part-metric {
+    background:linear-gradient(145deg,#121f32,#101a2b);
+    border-color:#22344b;
+    box-shadow:0 8px 22px rgba(0,0,0,.16);
+}
+html.dark .parts-page .metric-icon.blue { color:#78b6ff; background:rgba(59,130,246,.16); }
+html.dark .parts-page .metric-icon.teal { color:#5eead4; background:rgba(20,184,166,.14); }
+html.dark .parts-page .metric-icon.amber { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .parts-page .metric-icon.violet { color:#c4b5fd; background:rgba(139,92,246,.17); }
+html.dark .parts-page .part-metric small,
+html.dark .parts-page .part-metric strong em,
+html.dark .parts-page .part-metric > i { color:#8ea3bc; }
+html.dark .parts-page .part-metric strong { color:#eff6ff; }
+html.dark .parts-page .parts-head h2 { color:#edf4ff; }
+html.dark .parts-page .parts-head p { color:#8da2bc; }
+html.dark .parts-page .parts-tabs { background:#0f1b2d; border:1px solid #223349; }
+html.dark .parts-page .parts-tabs button { color:#91a6bf; }
+html.dark .parts-page .parts-tabs button span { color:#8fa5bd; background:#1b2d44; }
+html.dark .parts-page .parts-tabs button.active { color:#8cc4ff; background:#223752; box-shadow:0 2px 7px rgba(0,0,0,.28); }
+html.dark .parts-page .parts-tabs button.active span { color:#a2d0ff; background:rgba(59,130,246,.24); }
+html.dark .parts-page .part-search { color:#8196af; background:#0f1b2d; border-color:#293d55; }
+html.dark .parts-page .part-search input { color:#d9e7f7; }
+html.dark .parts-page .part-search input::placeholder { color:#7187a0; }
+html.dark .parts-page .part-thumb { color:#9bb0c9; background:#192a40; }
+html.dark .parts-page .part-thumb.special { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .parts-page .part-name { color:#dce9f8; }
+html.dark .parts-page .special-pill { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .parts-page .part-sub { color:#8398b1; }
+html.dark .parts-page .weight-value,
+html.dark .parts-page .stock-sum,
+html.dark .parts-page .cost-value { color:#aec2d9; }
+html.dark .parts-page .weight-value small,
+html.dark .parts-page .stock-sum small { color:#8297b0; }
+html.dark .parts-page .usage-cell strong { color:#86bdff; background:rgba(59,130,246,.16); }
+html.dark .parts-page .usage-cell > span { color:#93a8c0; }
+html.dark .parts-page .pill-sz { color:#83bdff; background:rgba(59,130,246,.18); }
+html.dark .parts-page .pill-ez { color:#5eead4; background:rgba(20,184,166,.15); }
+html.dark .parts-page .pill-xa { color:#c4b5fd; background:rgba(139,92,246,.17); }
+html.dark .parts-page .factory-pills small { color:#859ab3; }
+html.dark .parts-page .detail-btn { color:#7dbbff; }
+html.dark .parts-page .parts-foot { color:#8398b1; border-top-color:#223349; }
+html.dark .parts-page .parts-legend { color:#8398b1; }
+html.dark .parts-page .el-table__row.special-row { --el-table-tr-bg-color:#1a2230 !important; }
+html.dark .parts-page .el-table__row.special-row td { background:#1a2230 !important; }
+html.dark .parts-page .drawer-stat-row { background:#101b2c; border-bottom-color:#223349; }
+html.dark .parts-page .drawer-stat-row div { border-left-color:#283b52; }
+html.dark .parts-page .drawer-stat-row small { color:#8196af; }
+html.dark .parts-page .drawer-stat-row strong { color:#dce9f8; }
+html.dark .parts-page .drawer-stat-row strong em { color:#8095ae; }
+html.dark .parts-page .drawer-section h4 { color:#dce9f8; }
+html.dark .parts-page .drawer-section h4 small { color:#8196af; }
+html.dark .parts-page .maker-row { background:#122035; border-color:#25384f; }
+html.dark .parts-page .maker-row strong { color:#cfdeef; }
+html.dark .parts-page .maker-row small { color:#8196af; }
+html.dark .parts-page .maker-row > em { color:#5eead4; background:rgba(16,185,129,.14); }
+html.dark .parts-page .maker-row > em.stock-em { color:#b9cce2; background:#1a2b41; }
+html.dark .parts-page .model-chips span { color:#b6cbe2; background:#15253a; border-color:#293d55; }
+html.dark .parts-page .model-chips small { color:#7dbbff; }
+html.dark .parts-page .drawer-foot-note { color:#8297b1; background:#101b2c; }
+
+/* ---------- 生产布局 ---------- */
+html.dark .production-page { color:var(--aero-ink-2); }
+html.dark .production-page .factory-tile {
+    background:linear-gradient(145deg,#121f32,#101a2b);
+    border-color:#22344b;
+    box-shadow:0 8px 22px rgba(0,0,0,.16);
+}
+html.dark .production-page .factory-tile::after { background:rgba(59,130,246,.11); }
+html.dark .production-page .factory-tile.tile-1::after { background:rgba(20,184,166,.11); }
+html.dark .production-page .factory-tile.tile-2::after { background:rgba(139,92,246,.12); }
+html.dark .production-page .tile-code { color:#82bcff; background:rgba(59,130,246,.17); }
+html.dark .production-page .tile-1 .tile-code { color:#5eead4; background:rgba(20,184,166,.15); }
+html.dark .production-page .tile-2 .tile-code { color:#c4b5fd; background:rgba(139,92,246,.17); }
+html.dark .production-page .tile-role,
+html.dark .production-page .tile-name small,
+html.dark .production-page .tile-numbers span,
+html.dark .production-page .tile-numbers em { color:#869bb4; }
+html.dark .production-page .tile-name { color:#e5effb; }
+html.dark .production-page .tile-numbers strong { color:#eff6ff; }
+html.dark .production-page .tile-bar { background:#1a2c43; }
+html.dark .production-page .factory-tile p { color:#91a6bf; }
+html.dark .production-page .matrix-index { color:#82bcff; background:rgba(59,130,246,.17); }
+html.dark .production-page .matrix-heading h2 { color:#e5effb; }
+html.dark .production-page .matrix-heading p,
+html.dark .production-page .matrix-legend { color:#8ea3bc; }
+html.dark .production-page .dot-none { background:#4d627a; }
+html.dark .production-page .matrix-header-row { background:#101c2f; color:#8ca1ba; }
+html.dark .production-page .first-col small { color:#8398b1; }
+html.dark .production-page .head-code { color:#82bcff; background:rgba(59,130,246,.17); }
+html.dark .production-page .col-head strong { color:#c5d6e9; }
+html.dark .production-page .col-head small { color:#8499b2; }
+html.dark .production-page .head-1 .head-code { color:#5eead4; background:rgba(20,184,166,.15); }
+html.dark .production-page .head-2 .head-code { color:#c4b5fd; background:rgba(139,92,246,.17); }
+html.dark .production-page .matrix-data-row { border-top-color:#203149; }
+html.dark .production-page .row-no { color:#71869f; }
+html.dark .production-page .product-name-cell strong,
+html.dark .production-page .exclusive-row .product-name-cell strong { color:#cbdcee; }
+html.dark .production-page .product-name-cell small { color:#859ab3; }
+html.dark .production-page .product-name-cell em { color:#fbbf24; background:rgba(245,158,11,.15); }
+html.dark .production-page .industry-row { background:rgba(20,184,166,.075); }
+html.dark .production-page .industry-row .product-name-cell strong { color:#5eead4; }
+html.dark .production-page .matrix-cell { color:#52677e; }
+html.dark .production-page .matrix-cell.available { color:#7dbbff; }
+html.dark .production-page .available-mark { color:#82bcff; background:rgba(59,130,246,.17); }
+html.dark .production-page .cell-text { color:#82bcff; }
+html.dark .production-page .cell-text small { color:#7ca3ce; }
+html.dark .production-page .not-available { color:#40546b; }
+html.dark .production-page .parts-matrix-card .available { color:#5eead4; }
+html.dark .production-page .parts-matrix-card .available-mark { background:rgba(20,184,166,.15); }
+html.dark .production-page .parts-matrix-card .cell-text { color:#5eead4; }
+html.dark .production-page .parts-matrix-card .cell-text small { color:#7ebbb5; }
+html.dark .production-page .special-part-row { background:rgba(245,158,11,.075); border-top-color:transparent; }
+html.dark .production-page .special-part-row .available { color:#fbbf24; }
+html.dark .production-page .special-part-row .available-mark { background:rgba(245,158,11,.15); }
+html.dark .production-page .special-part-row .cell-text { color:#fbbf24; }
+html.dark .production-page .special-part-row .cell-text small { color:#c7a36d; }
+html.dark .production-page .special-part-row .product-name-cell strong { color:#e8bd7f; }
+html.dark .production-page .matrix-foot { color:#869bb4; border-top-color:#223349; }
+html.dark .production-page .logic-strip { background:#111c2e; border-color:#22344b; }
+html.dark .production-page .logic-icon { color:#82bcff; background:rgba(59,130,246,.17); }
+html.dark .production-page .logic-title strong { color:#dce9f8; }
+html.dark .production-page .logic-title small,
+html.dark .production-page .logic-num,
+html.dark .production-page .logic-item p small { color:#8499b2; }
+html.dark .production-page .logic-item p { color:#93a8c0; }
+html.dark .production-page .logic-item p b { color:#c9d9ec; }
+html.dark .production-page .production-foot { color:#8196af; }

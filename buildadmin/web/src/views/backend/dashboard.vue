@@ -252,9 +252,9 @@
                         <button class="icon-ghost" type="button" aria-label="查看全部审计日志" @click="go('/admin/drone/logs')">↗</button>
                     </header>
                     <div v-if="recentLogs.length" class="activity-list">
-                        <div v-for="log in recentLogs.slice(0, 4)" :key="log.log_id" class="activity-row">
+            <div v-for="log in recentLogs.slice(0, 4)" :key="log.log_id" class="activity-row">
                             <span class="op-dot" :class="'op-' + log.operation_type.toLowerCase()"></span>
-                            <span class="activity-text"><b>{{ log.operator_name }}</b> {{ operationText(log.operation_type) }}了 <em>{{ tableLabel(log.table_name) }}</em><small>记录 {{ log.record_key }} · {{ timeOnly(log.operation_time) }}</small></span>
+              <span class="activity-text"><b>{{ log.operator_account || log.operator_name }}</b> {{ operationText(log.operation_type) }}了 <em>{{ tableLabel(log.table_name) }}</em><small>记录 {{ log.record_key }} · {{ timeOnly(log.operation_time) }}</small></span>
                         </div>
                     </div>
                     <div v-else class="empty-mini">暂无需要关注的业务变更</div>

@@ -31,6 +31,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- 初始化数据产生的287条INSERT触发器日志标记为seed，UI默认只看业务操作。
 SET @audit_source = 'seed';
+SET @audit_account = NULL;
 START TRANSACTION;
 
 -- 三座工厂
@@ -368,3 +369,4 @@ VALUES ('261999','SZ-102','日志演示员',26,'男','测试员','在职','2024-
 UPDATE `worker` SET `job_type`='装配工' WHERE `worker_id`='261999';
 DELETE FROM `worker` WHERE `worker_id`='261999';
 SET @audit_source = NULL;
+SET @audit_account = NULL;
