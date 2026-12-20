@@ -15,7 +15,7 @@ if not exist "%PHP%" (
 
 echo.
 echo ============================================================
-echo   AeroStock v1.0 - LAN server (all network interfaces)
+echo   AeroStock v1.3 - LAN server (all network interfaces)
 echo   Local URL: http://127.0.0.1:%PORT%/index.html#/admin/login
 echo   LAN URL:   http://YOUR_LAN_IP:%PORT%/index.html#/admin/login
 echo   Find YOUR_LAN_IP with: ipconfig  (WLAN IPv4 Address)

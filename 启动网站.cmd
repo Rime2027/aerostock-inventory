@@ -15,7 +15,7 @@ if not exist "%PHP%" (
 
 echo.
 echo ============================================================
-echo   AeroStock v1.0 - Production server
+echo   AeroStock v1.3 - Production server
 echo   URL: http://127.0.0.1:%PORT%/index.html#/admin/login
 echo   Keep this window open. Press Ctrl+C or close it to stop.
 echo ============================================================

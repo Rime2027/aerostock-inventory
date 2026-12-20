@@ -13,7 +13,7 @@ if not exist "%WEB%\node_modules" (
 
 echo.
 echo ============================================================
-echo   AeroStock v1.0 - Dev server
+echo   AeroStock v1.3 - Dev server
 echo   URL: http://127.0.0.1:%PORT%/#/admin/login
 echo   Keep the 8000 production server window running first.
 echo   Keep this window open. Press Ctrl+C or close it to stop.
